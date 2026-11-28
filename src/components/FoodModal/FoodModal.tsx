@@ -1,0 +1,111 @@
+import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Sparkles, X } from 'lucide-react';
+import { formatPrice, type FoodItem } from '../../data/food';
+import './FoodModal.scss';
+
+const EASE_LUX: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+interface FoodModalProps {
+  item: FoodItem;
+  onClose: () => void;
+}
+
+export function FoodModal({ item, onClose }: FoodModalProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const badgeClass = item.badge ? item.badge.toLowerCase().replace(/\s+/g, '-') : '';
+  const titleId = `food-modal-title-${item.id}`;
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const handleOutside = (event: PointerEvent) => {
+      if ((event.target as HTMLElement).classList.contains('food-modal')) onClose();
+    };
+    window.addEventListener('pointerdown', handleOutside);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('pointerdown', handleOutside);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="food-modal"
+      role="presentation"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
+      onClick={onClose}
+    >
+      <motion.div
+        className="food-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        onClick={(event) => event.stopPropagation()}
+        initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 26, scale: prefersReducedMotion ? 1 : 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 18, scale: prefersReducedMotion ? 1 : 0.97 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.42, ease: EASE_LUX }}
+      >
+        <button
+          ref={closeButtonRef}
+          type="button"
+          className="food-modal__close"
+          onClick={onClose}
+          aria-label="Close details"
+        >
+          <X size={18} strokeWidth={1.5} aria-hidden="true" />
+        </button>
+
+        <div className="food-modal__media">
+          <img src={item.image} alt={item.imageAlt} />
+          {item.badge && (
+            <span className={`food-modal__badge food-modal__badge--${badgeClass}`}>
+              {item.badge}
+            </span>
+          )}
+          <span className="food-modal__media-note" aria-hidden="true">
+            ✦
+          </span>
+        </div>
+
+        <div className="food-modal__content">
+          <p className="eyebrow food-modal__category">{item.category}</p>
+          <h2 id={titleId} className="display-title food-modal__title">
+            {item.name}
+          </h2>
+          <div className="food-modal__ornament" aria-hidden="true">
+            <span />
+            <i />
+            <span />
+          </div>
+          <p className="food-modal__description">{item.description}</p>
+
+          <div className="food-modal__price-block">
+            <span>Price</span>
+            <strong>{formatPrice(item.price)}</strong>
+          </div>
+
+          <p className="food-modal__note">
+            <Sparkles size={13} strokeWidth={1.4} aria-hidden="true" />
+            Prepared fresh, served with love
+          </p>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}

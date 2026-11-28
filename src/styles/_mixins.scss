@@ -1,0 +1,31 @@
+@use 'tokens' as t;
+
+@mixin down($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin up($breakpoint) {
+  @media (min-width: $breakpoint + 1px) {
+    @content;
+  }
+}
+
+@mixin gold-text {
+  color: transparent;
+  background: var(--gradient-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+@mixin hairline($color: var(--color-line)) {
+  height: 1px;
+  border: 0;
+  background: $color;
+}
+
+@mixin focus-ring {
+  outline: 2px solid rgba(var(--color-gold-rgb), 0.75);
+  outline-offset: 4px;
+}
