@@ -16,6 +16,16 @@ export interface UIStrings {
   menuDescription: string;
   categoriesNote: string;
   searchPlaceholder: string;
+  qrLabel: string;
+  qrTitle: string;
+  qrHint: string;
+  footerVisit: string;
+  footerContact: string;
+  footerHours: string;
+  footerHoursValue: string;
+  footerEmail: string;
+  footerPhone: string;
+  footerRights: string;
   countLabel: (count: number) => string;
   emptyTitle: string;
   emptyText: string;
@@ -24,7 +34,7 @@ export interface UIStrings {
 
 export const UI_COPY: Record<Language, UIStrings> = {
   EN: {
-    heroEyebrow: 'Welcome to Muslima Delights',
+    heroEyebrow: 'Welcome to Home Bakery',
     heroTitle: 'A little taste of happiness',
     heroTitleLead: 'A little taste of',
     heroTitleAccent: 'happiness',
@@ -37,6 +47,16 @@ export const UI_COPY: Record<Language, UIStrings> = {
       'A thoughtfully curated selection of cakes, desserts and coffee — each one made to bring a little happiness to your day.',
     categoriesNote: 'Curated with care',
     searchPlaceholder: 'Search delicacies',
+    qrLabel: 'Open QR menu',
+    qrTitle: 'Scan the menu',
+    qrHint: 'Point your camera at the code to open this menu on your phone.',
+    footerVisit: 'Find us',
+    footerContact: 'Contact',
+    footerHours: 'Opening hours',
+    footerHoursValue: 'Every day · 10:00 – 22:00',
+    footerEmail: 'hello@homebakery.uz',
+    footerPhone: '+998 90 000 00 00',
+    footerRights: 'All rights reserved',
     countLabel: (count) => `${count} delicacies`,
     emptyTitle: 'Nothing sweet found',
     emptyText: 'Try another search or explore a different category.',
@@ -51,7 +71,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     },
   },
   RU: {
-    heroEyebrow: 'Добро пожаловать в Muslima Delights',
+    heroEyebrow: 'Добро пожаловать в Home Bakery',
     heroTitle: 'Немного вкуса счастья',
     heroTitleLead: 'Немного вкуса',
     heroTitleAccent: 'счастья',
@@ -64,6 +84,16 @@ export const UI_COPY: Record<Language, UIStrings> = {
       'Тщательно отобранная коллекция тортов, десертов и кофе — каждое блюдо дарит немного счастья.',
     categoriesNote: 'Подобрано с любовью',
     searchPlaceholder: 'Поиск десертов',
+    qrLabel: 'Открыть QR-меню',
+    qrTitle: 'Сканируйте меню',
+    qrHint: 'Наведите камеру на код, чтобы открыть меню на телефоне.',
+    footerVisit: 'Мы в сети',
+    footerContact: 'Контакты',
+    footerHours: 'Часы работы',
+    footerHoursValue: 'Ежедневно · 10:00 – 22:00',
+    footerEmail: 'hello@homebakery.uz',
+    footerPhone: '+998 90 000 00 00',
+    footerRights: 'Все права защищены',
     countLabel: (count) => `${count} десертов`,
     emptyTitle: 'Ничего не найдено',
     emptyText: 'Попробуйте другой запрос или выберите категорию.',
@@ -78,7 +108,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     },
   },
   UZ: {
-    heroEyebrow: 'Muslima Delights ga xush kelibsiz',
+    heroEyebrow: 'Home Bakery ga xush kelibsiz',
     heroTitle: "Baxtning kichik bir ta'mi",
     heroTitleLead: 'Baxtning kichik',
     heroTitleAccent: "bir ta'mi",
@@ -91,6 +121,16 @@ export const UI_COPY: Record<Language, UIStrings> = {
       "Tortlar, shirinliklar va qahvaning tanlangan kolleksiyasi — har biri kuningizga biroz baxt qo'shadi.",
     categoriesNote: 'Ehtiyotkorlik bilan tanlangan',
     searchPlaceholder: 'Shirinlik qidirish',
+    qrLabel: "QR menyuni ochish",
+    qrTitle: "Menyuni skanerlang",
+    qrHint: "Kodga kamerani qarating — menyu telefoningizda ochiladi.",
+    footerVisit: 'Ijtimoiy tarmoqlar',
+    footerContact: 'Aloqa',
+    footerHours: 'Ish vaqti',
+    footerHoursValue: 'Har kuni · 10:00 – 22:00',
+    footerEmail: 'hello@homebakery.uz',
+    footerPhone: '+998 90 000 00 00',
+    footerRights: 'Barcha huquqlar himoyalangan',
     countLabel: (count) => `${count} ta shirinlik`,
     emptyTitle: 'Hech narsa topilmadi',
     emptyText: "Boshqa so'rov sinab ko'ring yoki boshqa toifani tanlang.",

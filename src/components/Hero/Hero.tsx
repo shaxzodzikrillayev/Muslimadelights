@@ -46,6 +46,19 @@ export function Hero({ copy, active }: HeroProps) {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
 
+      {!prefersReducedMotion && (
+        <div className="hero__sparks" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((index) => (
+            <motion.span
+              key={index}
+              className={`hero__spark hero__spark--${index + 1}`}
+              animate={{ y: [0, -18, 0], opacity: [0.25, 0.8, 0.25] }}
+              transition={{ duration: 5 + index * 0.7, repeat: Infinity, ease: 'easeInOut', delay: index * 0.6 }}
+            />
+          ))}
+        </div>
+      )}
+
       <div className="hero__inner container">
         <div className="hero__content">
           <motion.p className="eyebrow hero__eyebrow" {...reveal(0)}>
@@ -75,10 +88,16 @@ export function Hero({ copy, active }: HeroProps) {
           </motion.div>
 
           <motion.div {...reveal(0.28)}>
-            <a className="hero__button" href="#menu" onClick={handleExplore}>
+            <motion.a
+              className="hero__button"
+              href="#menu"
+              onClick={handleExplore}
+              whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.02 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+            >
               <span>{copy.heroButton}</span>
               <ArrowDown size={16} strokeWidth={1.6} aria-hidden="true" />
-            </a>
+            </motion.a>
           </motion.div>
 
           <motion.p className="hero__note" {...reveal(0.34)}>

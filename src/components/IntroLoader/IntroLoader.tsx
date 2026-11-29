@@ -11,10 +11,10 @@ import './IntroLoader.scss';
 const EASE_LUX: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_SOFT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const MARK_ID = 'md-intro-mark';
-const GOLD_ID = 'md-intro-gold';
-const CRESCENT_ID = 'md-intro-crescent';
-const CLIP_PREFIX = 'md-intro-shard';
+const MARK_ID = 'hb-intro-mark';
+const GOLD_ID = 'hb-intro-gold';
+const CRESCENT_ID = 'hb-intro-crescent';
+const CLIP_PREFIX = 'hb-intro-shard';
 
 interface IntroLoaderProps {
   onComplete: () => void;
@@ -148,7 +148,7 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
     <motion.div
       className={`intro${prefersReducedMotion ? ' intro--reduced' : ''}`}
       role="status"
-      aria-label="Loading Muslima Delights"
+      aria-label="Loading Home Bakery"
       initial={{ opacity: 1 }}
       animate={{
         opacity: flags.leaving ? 0 : 1,
@@ -330,11 +330,11 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
           animate={flags.wordmark ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: motionDuration ?? 0.7, ease: EASE_LUX }}
         >
-          <span className="intro__name">MUSLIMA</span>
+          <span className="intro__name">HOME</span>
           <span className="intro__divider" aria-hidden="true">
             <i />
           </span>
-          <span className="intro__subname">DELIGHTS</span>
+          <span className="intro__subname">BAKERY</span>
         </motion.div>
 
         <motion.p

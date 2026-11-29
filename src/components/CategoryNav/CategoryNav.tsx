@@ -29,7 +29,7 @@ export function CategoryNav({ active, labels, onChange }: CategoryNavProps) {
               {isActive && (
                 <motion.span
                   className="category-nav__active"
-                  layoutId="md-category-active"
+                  layoutId="hb-category-active"
                   transition={{ duration: 0.45, ease: EASE_SOFT }}
                 />
               )}

@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { Search, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { QrCode, Search, X } from 'lucide-react';
 import { LANGUAGES, type Language } from '../../data/i18n';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useScrolled } from '../../hooks/useScrolled';
@@ -9,31 +9,43 @@ import './SiteHeader.scss';
 const EASE_SOFT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface SiteHeaderProps {
+  active: boolean;
   language: Language;
   onLanguageChange: (language: Language) => void;
   searchOpen: boolean;
   onSearchToggle: () => void;
+  onQrClick: () => void;
+  qrLabel: string;
   query: string;
   onQueryChange: (query: string) => void;
   searchPlaceholder: string;
 }
 
 export function SiteHeader({
+  active,
   language,
   onLanguageChange,
   searchOpen,
   onSearchToggle,
+  onQrClick,
+  qrLabel,
   query,
   onQueryChange,
   searchPlaceholder,
 }: SiteHeaderProps) {
   const scrolled = useScrolled(32);
   const isMobile = useMediaQuery('(max-width: 640px)');
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <header className={`site-header${scrolled ? ' site-header--compact' : ''}`}>
+    <motion.header
+      className={`site-header${scrolled ? ' site-header--compact' : ''}`}
+      initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -24 }}
+      animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: prefersReducedMotion ? 0 : -24 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.7, ease: EASE_SOFT }}
+    >
       <div className="site-header__inner container">
-        <BrandLogo compact idPrefix="md-site-header" />
+        <BrandLogo compact idPrefix="hb-site-header" />
 
         <AnimatePresence initial={false}>
           {searchOpen && (
@@ -53,6 +65,21 @@ export function SiteHeader({
                 aria-label={searchPlaceholder}
                 autoFocus
               />
+              <AnimatePresence>
+                {query && (
+                  <motion.button
+                    type="button"
+                    className="site-header__clear"
+                    onClick={() => onQueryChange('')}
+                    aria-label="Clear search"
+                    initial={{ opacity: 0, scale: 0.6 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.6 }}
+                  >
+                    <X size={12} strokeWidth={1.8} aria-hidden="true" />
+                  </motion.button>
+                )}
+              </AnimatePresence>
             </motion.div>
           )}
         </AnimatePresence>
@@ -72,7 +99,7 @@ export function SiteHeader({
                 {item === language && (
                   <motion.span
                     className="language-switch__active"
-                    layoutId="md-language-active"
+                    layoutId="hb-language-active"
                     transition={{ duration: 0.4, ease: EASE_SOFT }}
                   />
                 )}
@@ -80,6 +107,18 @@ export function SiteHeader({
               </button>
             ))}
           </div>
+
+          <motion.button
+            type="button"
+            className="site-header__qr-button"
+            onClick={onQrClick}
+            aria-label={qrLabel}
+            title={qrLabel}
+            whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.04 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+          >
+            <QrCode size={18} strokeWidth={1.5} aria-hidden="true" />
+          </motion.button>
 
           <button
             type="button"
@@ -96,6 +135,6 @@ export function SiteHeader({
           </button>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

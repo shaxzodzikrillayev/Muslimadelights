@@ -3,8 +3,8 @@ import macaronsImage from '../assets/images/dessert-macarons.jpg';
 import selectionImage from '../assets/images/dessert-selection.jpg';
 
 export const BRAND = {
-  name: 'Muslima Delights',
-  nameUpper: 'MUSLIMA DELIGHTS',
+  name: 'Home Bakery',
+  nameUpper: 'HOME BAKERY',
   tagline: 'A little taste of happiness.',
   introTagline: 'A little taste of happiness',
   descriptor: 'Dessert bar · QR menu',

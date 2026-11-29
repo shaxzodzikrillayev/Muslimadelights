@@ -1,0 +1,100 @@
+@use '../../styles/tokens' as t;
+@use '../../styles/mixins' as m;
+
+.qr-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(23, 23, 23, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  &__dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 25rem);
+    padding: clamp(2rem, 5vw, 3rem);
+    border: 1px solid rgba(var(--color-gold-rgb), 0.55);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(150deg, #fffdf9, var(--color-cream));
+    box-shadow: 0 50px 110px rgba(23, 23, 23, 0.3);
+    text-align: center;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid rgba(var(--color-gold-rgb), 0.45);
+    border-radius: 50%;
+    color: var(--color-gold-dark);
+  }
+
+  &__title {
+    margin-top: 1rem;
+    font-size: 2.6rem;
+  }
+
+  &__code {
+    margin-top: 1.5rem;
+    padding: 0.9rem;
+    border: 1px solid rgba(var(--color-gold-rgb), 0.4);
+    border-radius: 20px;
+    background: #fffdf9;
+    box-shadow: var(--shadow-soft);
+
+    img {
+      display: block;
+      width: min(56vw, 224px);
+      height: auto;
+      border-radius: 10px;
+    }
+  }
+
+  &__hint {
+    margin-top: 1.4rem;
+    color: var(--color-ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  &__url {
+    margin-top: 0.8rem;
+    color: var(--color-green);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid rgba(var(--color-gold-rgb), 0.45);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--color-green);
+    transition: transform 0.35s var(--ease-lux), background-color 0.35s var(--ease-lux);
+
+    &:hover {
+      background: var(--color-white);
+      transform: rotate(90deg);
+    }
+  }
+}
+
+@include m.down(t.$bp-sm) {
+  .qr-menu__title {
+    font-size: 2.1rem;
+  }
+}

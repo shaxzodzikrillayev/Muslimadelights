@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Sparkles, X } from 'lucide-react';
 import { formatPrice, type FoodItem } from '../../data/food';
@@ -40,7 +41,7 @@ export function FoodModal({ item, onClose }: FoodModalProps) {
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <motion.div
       className="food-modal"
       role="presentation"
@@ -72,7 +73,13 @@ export function FoodModal({ item, onClose }: FoodModalProps) {
         </button>
 
         <div className="food-modal__media">
-          <img src={item.image} alt={item.imageAlt} />
+          <motion.img
+            src={item.image}
+            alt={item.imageAlt}
+            initial={{ scale: prefersReducedMotion ? 1 : 1.08, opacity: 0.7 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE_LUX }}
+          />
           {item.badge && (
             <span className={`food-modal__badge food-modal__badge--${badgeClass}`}>
               {item.badge}
@@ -106,6 +113,7 @@ export function FoodModal({ item, onClose }: FoodModalProps) {
           </p>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }

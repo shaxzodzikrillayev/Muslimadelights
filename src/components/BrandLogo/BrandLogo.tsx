@@ -46,7 +46,7 @@ export function MarkArtwork({ goldId, crescentMaskId }: ArtworkProps) {
         letterSpacing="-4"
         fill="#0F7A5C"
       >
-        M
+        H
       </text>
       <text
         x="100"
@@ -61,7 +61,7 @@ export function MarkArtwork({ goldId, crescentMaskId }: ArtworkProps) {
         strokeWidth="0.75"
         opacity="0.92"
       >
-        M
+        H
       </text>
 
       {/* A quietly dessert-inspired serving motif beneath the monogram. */}
@@ -150,7 +150,7 @@ export function BrandLogo({
   className = '',
   compact = false,
   showTagline = false,
-  idPrefix = 'md-brand',
+  idPrefix = 'hb-brand',
 }: BrandLogoProps) {
   return (
     <div
@@ -159,14 +159,14 @@ export function BrandLogo({
       <LogoMark
         idPrefix={idPrefix}
         className="brand-logo__mark"
-        label="Muslima Delights emblem"
+        label="Home Bakery emblem"
       />
       <div className="brand-logo__identity">
-        <span className="brand-logo__name">MUSLIMA</span>
+        <span className="brand-logo__name">HOME</span>
         <span className="brand-logo__divider" aria-hidden="true">
           <i />
         </span>
-        <span className="brand-logo__subname">DELIGHTS</span>
+        <span className="brand-logo__subname">BAKERY</span>
       </div>
       {showTagline && <p className="brand-logo__tagline">A little taste of happiness.</p>}
     </div>

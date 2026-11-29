@@ -1,0 +1,106 @@
+@use '../../styles/tokens' as t;
+@use '../../styles/mixins' as m;
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-block: clamp(3rem, 7vw, 5rem) 1.5rem;
+  border-top: 1px solid rgba(var(--color-gold-rgb), 0.32);
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.4), rgba(255, 248, 238, 0.9));
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  &__brand p {
+    margin-top: 1.4rem;
+    color: var(--color-ink-soft);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  &__links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    h3 {
+      color: var(--color-gold-dark);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--color-ink-soft);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+
+      svg {
+        flex: none;
+        color: var(--color-green);
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+
+    span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--color-gold-rgb), 0.45));
+    }
+
+    span:last-child {
+      transform: scaleX(-1);
+    }
+
+    p {
+      color: var(--color-ink-faint);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+  }
+}
+
+@include m.down(t.$bp-md) {
+  .site-footer__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include m.down(t.$bp-sm) {
+  .site-footer {
+    &__links {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    &__bottom p {
+      font-size: 0.55rem;
+      letter-spacing: 0.05em;
+    }
+  }
+}

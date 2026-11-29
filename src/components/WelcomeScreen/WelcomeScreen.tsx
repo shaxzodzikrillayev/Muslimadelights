@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { UI_COPY, type Language } from '../../data/i18n';
-import { BRAND } from '../../data/brand';
 import { Hero } from '../Hero/Hero';
 import { MenuSection } from '../MenuSection/MenuSection';
+import { QrMenu } from '../QrMenu/QrMenu';
+import { SiteFooter } from '../SiteFooter/SiteFooter';
 import { SiteHeader } from '../SiteHeader/SiteHeader';
 import './WelcomeScreen.scss';
 
@@ -13,7 +15,9 @@ interface WelcomeScreenProps {
 export function WelcomeScreen({ active }: WelcomeScreenProps) {
   const [language, setLanguage] = useState<Language>('EN');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const closeQr = useCallback(() => setQrOpen(false), []);
 
   const copy = UI_COPY[language];
 
@@ -26,10 +30,13 @@ export function WelcomeScreen({ active }: WelcomeScreenProps) {
       <div className="texture-overlay" aria-hidden="true" />
 
       <SiteHeader
+        active={active}
         language={language}
         onLanguageChange={setLanguage}
         searchOpen={searchOpen}
         onSearchToggle={() => setSearchOpen((open) => !open)}
+        onQrClick={() => setQrOpen(true)}
+        qrLabel={copy.qrLabel}
         query={query}
         onQueryChange={setQuery}
         searchPlaceholder={copy.searchPlaceholder}
@@ -40,10 +47,9 @@ export function WelcomeScreen({ active }: WelcomeScreenProps) {
         <MenuSection copy={copy} query={query} />
       </main>
 
-      <footer className="site-footer container">
-        <span>© {new Date().getFullYear()} {BRAND.name}</span>
-        <span className="site-footer__tagline">{BRAND.tagline}</span>
-      </footer>
+      <SiteFooter copy={copy} />
+
+      <AnimatePresence>{qrOpen && <QrMenu copy={copy} onClose={closeQr} />}</AnimatePresence>
     </div>
   );
 }
