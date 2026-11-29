@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Camera, Clock3, Mail, Phone, Send } from 'lucide-react';
+import { Clock3, Mail, Phone, Send } from 'lucide-react';
 import { BRAND } from '../../data/brand';
 import type { UIStrings } from '../../data/i18n';
 import { BrandLogo } from '../BrandLogo/BrandLogo';
@@ -29,14 +29,15 @@ export function SiteFooter({ copy }: SiteFooterProps) {
           <div className="site-footer__links">
             <div className="site-footer__group">
               <h3>{copy.footerVisit}</h3>
-              <span><Camera size={14} aria-hidden="true" /> @homebakery</span>
-              <span><Send size={14} aria-hidden="true" /> @homebakery</span>
+              <span><Send size={14} aria-hidden="true" /> @Werik89</span>
+              <span><Send size={14} aria-hidden="true" /> @muslim2882</span>
             </div>
 
             <div className="site-footer__group">
               <h3>{copy.footerContact}</h3>
               <span><Mail size={14} aria-hidden="true" /> {copy.footerEmail}</span>
               <span><Phone size={14} aria-hidden="true" /> {copy.footerPhone}</span>
+              <span><Phone size={14} aria-hidden="true" /> +998 94 676 04 04</span>
             </div>
 
             <div className="site-footer__group">

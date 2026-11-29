@@ -1,6 +1,6 @@
-import cakeImage from '../assets/images/dessert-cake.jpg';
-import macaronsImage from '../assets/images/dessert-macarons.jpg';
-import selectionImage from '../assets/images/dessert-selection.jpg';
+import imageA from '../assets/images/image.png';
+import imageB from '../assets/images/image copy.png';
+import imageC from '../assets/images/image copy 2.png';
 
 export const BRAND = {
   name: 'Home Bakery',
@@ -18,19 +18,19 @@ export interface DessertImage {
 
 export const DESSERT_IMAGES: readonly DessertImage[] = [
   {
-    src: macaronsImage,
-    alt: 'Delicately crafted macarons',
-    label: 'French macarons',
+    src: imageB,
+    alt: 'Signature dessert presentation',
+    label: 'Signature dessert',
   },
   {
-    src: selectionImage,
-    alt: 'An elegant selection of desserts',
+    src: imageC,
+    alt: 'Elegant dessert selection',
     label: 'Dessert selection',
   },
   {
-    src: cakeImage,
-    alt: 'A richly finished celebration cake',
-    label: 'Celebration cake',
+    src: imageA,
+    alt: 'Featured dessert creation',
+    label: 'Featured dessert',
   },
 ];
 
