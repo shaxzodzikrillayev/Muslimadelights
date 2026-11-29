@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { DESSERT_IMAGES } from '../../data/brand';
 import { createOrbitParticles } from '../../data/intro';
@@ -24,10 +24,17 @@ const orbitPoint = (angle: number, radius: number) => ({
 export function FoodShowcase({ active, reducedMotion, onComplete }: FoodShowcaseProps) {
   const [current, setCurrent] = useState(-1);
   const isMobile = useMediaQuery('(max-width: 640px)');
+  const completed = useRef(false);
   const particles = useMemo(
     () => createOrbitParticles(isMobile ? 9 : 18),
     [isMobile],
   );
+
+  const signalComplete = useCallback(() => {
+    if (completed.current) return;
+    completed.current = true;
+    onComplete();
+  }, [onComplete]);
 
   // Three dishes, each held just long enough to read as a deliberate reveal.
   useEffect(() => {
@@ -35,23 +42,25 @@ export function FoodShowcase({ active, reducedMotion, onComplete }: FoodShowcase
 
     if (reducedMotion) {
       setCurrent(0);
-      const timer = window.setTimeout(onComplete, 520);
+      const timer = window.setTimeout(signalComplete, 520);
       return () => window.clearTimeout(timer);
     }
+
+    // Show the first dish immediately so the showcase never opens on an empty stage.
+    setCurrent(0);
 
     const timers: number[] = [];
     const at = (callback: () => void, delay: number) => {
       timers.push(window.setTimeout(callback, delay));
     };
 
-    at(() => setCurrent(0), 0);
     at(() => setCurrent(1), STEP);
     at(() => setCurrent(2), STEP * 2);
     at(() => setCurrent(-1), FINAL_AT);
-    at(onComplete, END_AT);
+    at(signalComplete, END_AT);
 
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [active, reducedMotion, onComplete]);
+  }, [active, reducedMotion, signalComplete]);
 
   return (
     <div

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { FOOD_ITEMS, type FoodItem } from '../../data/food';
 import type { UIStrings } from '../../data/i18n';
@@ -20,6 +20,8 @@ export function MenuSection({ copy, query }: MenuSectionProps) {
   const [category, setCategory] = useState<Category>('All');
   const [selectedItem, setSelectedItem] = useState<FoodItem | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const gridFrameRef = useRef<HTMLDivElement>(null);
+  const gridRevealed = useInView(gridFrameRef, { once: true, amount: 0.05 });
 
   const closeModal = useCallback(() => setSelectedItem(null), []);
 
@@ -65,11 +67,16 @@ export function MenuSection({ copy, query }: MenuSectionProps) {
           <CategoryNav active={category} labels={copy.categories} onChange={setCategory} />
         </motion.div>
 
-        <div className="menu-section__grid-frame" role="tabpanel" aria-label={copy.categories[category]}>
-          <AnimatePresence mode="wait">
+        <div
+          ref={gridFrameRef}
+          className="menu-section__grid-frame"
+          role="tabpanel"
+          aria-label={copy.categories[category]}
+        >
+          <AnimatePresence mode="wait" initial={false}>
             {filteredItems.length > 0 ? (
               <motion.div
-                key={`${category}-${query}`}
+                key={`grid-${category}`}
                 className="menu-section__grid"
                 initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -77,7 +84,13 @@ export function MenuSection({ copy, query }: MenuSectionProps) {
                 transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: EASE_LUX }}
               >
                 {filteredItems.map((item, index) => (
-                  <FoodCard key={item.id} item={item} index={index} onSelect={setSelectedItem} />
+                  <FoodCard
+                    key={item.id}
+                    item={item}
+                    index={index}
+                    revealed={gridRevealed}
+                    onSelect={setSelectedItem}
+                  />
                 ))}
               </motion.div>
             ) : (

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { IntroLoader } from './components/IntroLoader/IntroLoader';
 import { WelcomeScreen } from './components/WelcomeScreen/WelcomeScreen';
 import './styles/global.scss';
@@ -16,9 +17,11 @@ export default function App() {
   }, [introComplete]);
 
   return (
-    <div className="app">
-      <WelcomeScreen active={introComplete} />
-      {!introComplete && <IntroLoader onComplete={handleIntroComplete} />}
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        <WelcomeScreen active={introComplete} />
+        {!introComplete && <IntroLoader onComplete={handleIntroComplete} />}
+      </div>
+    </MotionConfig>
   );
 }

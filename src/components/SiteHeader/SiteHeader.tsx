@@ -54,7 +54,7 @@ export function SiteHeader({
               initial={isMobile ? { opacity: 0, y: -8 } : { opacity: 0, width: 0 }}
               animate={isMobile ? { opacity: 1, y: 0 } : { opacity: 1, width: 220 }}
               exit={isMobile ? { opacity: 0, y: -8 } : { opacity: 0, width: 0 }}
-              transition={{ duration: 0.35, ease: EASE_SOFT }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: EASE_SOFT }}
             >
               <Search size={14} strokeWidth={1.6} aria-hidden="true" />
               <input
@@ -75,6 +75,7 @@ export function SiteHeader({
                     initial={{ opacity: 0, scale: 0.6 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.6 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
                   >
                     <X size={12} strokeWidth={1.8} aria-hidden="true" />
                   </motion.button>
@@ -100,7 +101,7 @@ export function SiteHeader({
                   <motion.span
                     className="language-switch__active"
                     layoutId="hb-language-active"
-                    transition={{ duration: 0.4, ease: EASE_SOFT }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: EASE_SOFT }}
                   />
                 )}
                 <span>{item}</span>

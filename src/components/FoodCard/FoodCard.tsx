@@ -8,10 +8,11 @@ const EASE_LUX: [number, number, number, number] = [0.22, 1, 0.36, 1];
 interface FoodCardProps {
   item: FoodItem;
   index: number;
+  revealed: boolean;
   onSelect: (item: FoodItem) => void;
 }
 
-export function FoodCard({ item, index, onSelect }: FoodCardProps) {
+export function FoodCard({ item, index, revealed, onSelect }: FoodCardProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const badgeClass = item.badge ? item.badge.toLowerCase().replace(/\s+/g, '-') : '';
 
@@ -22,8 +23,11 @@ export function FoodCard({ item, index, onSelect }: FoodCardProps) {
       onClick={() => onSelect(item)}
       aria-label={`View details for ${item.name}`}
       initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      animate={
+        revealed
+          ? { opacity: 1, y: 0 }
+          : { opacity: 0, y: prefersReducedMotion ? 0 : 28 }
+      }
       transition={{
         duration: prefersReducedMotion ? 0 : 0.65,
         delay: prefersReducedMotion ? 0 : Math.min(index * 0.045, 0.35),

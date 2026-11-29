@@ -139,8 +139,13 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
     if (!flags.leaving) return;
     const timer = window.setTimeout(finish, prefersReducedMotion ? 420 : 950);
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flags.leaving, prefersReducedMotion]);
+  }, [flags.leaving, prefersReducedMotion, finish]);
+
+  // Absolute ceiling: a background tab or a dropped callback must never lock the site.
+  useEffect(() => {
+    const timer = window.setTimeout(finish, prefersReducedMotion ? 2400 : 6000);
+    return () => window.clearTimeout(timer);
+  }, [finish, prefersReducedMotion]);
 
   const motionDuration = prefersReducedMotion ? 0 : undefined;
 

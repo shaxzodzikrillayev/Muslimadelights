@@ -28,6 +28,14 @@ export function useAssetPreloader(
 
   useEffect(() => {
     let cancelled = false;
+    const timers: number[] = [];
+    const resolvers: Array<() => void> = [];
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        const done = () => resolve();
+        resolvers.push(done);
+        timers.push(window.setTimeout(done, ms));
+      });
     const startedAt = now();
     const sources = key ? key.split('|') : [];
     const total = sources.length + 1; // images + font set
@@ -63,22 +71,20 @@ export function useAssetPreloader(
         ? document.fonts.ready.then(tick).catch(tick)
         : Promise.resolve().then(tick);
 
-    const timeout = new Promise<void>((resolve) => {
-      window.setTimeout(resolve, maxWait);
-    });
+    const timeout = wait(maxWait);
 
     void Promise.race([Promise.all([...imageTasks, fontTask]), timeout]).then(
       async () => {
         const remaining = Math.max(0, minDuration - (now() - startedAt));
-        if (remaining > 0) {
-          await new Promise<void>((resolve) => window.setTimeout(resolve, remaining));
-        }
+        if (remaining > 0) await wait(remaining);
         if (!cancelled) setState({ progress: 100, ready: true });
       },
     );
 
     return () => {
       cancelled = true;
+      timers.forEach((timer) => window.clearTimeout(timer));
+      resolvers.forEach((resolve) => resolve());
     };
   }, [key, minDuration, maxWait]);
 

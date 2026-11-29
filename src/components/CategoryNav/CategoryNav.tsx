@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { CATEGORIES, type Category } from '../../data/menu';
 import './CategoryNav.scss';
 
@@ -11,6 +11,8 @@ interface CategoryNavProps {
 }
 
 export function CategoryNav({ active, labels, onChange }: CategoryNavProps) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <nav className="category-nav" aria-label="Menu categories">
       <div className="category-nav__track">
@@ -30,7 +32,7 @@ export function CategoryNav({ active, labels, onChange }: CategoryNavProps) {
                 <motion.span
                   className="category-nav__active"
                   layoutId="hb-category-active"
-                  transition={{ duration: 0.45, ease: EASE_SOFT }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: EASE_SOFT }}
                 />
               )}
               <span>{labels[category]}</span>
