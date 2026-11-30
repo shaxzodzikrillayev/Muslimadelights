@@ -9,8 +9,8 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 54%),
-    linear-gradient(160deg, #fffaf2 0%, var(--color-cream) 58%, #f5e9d6 100%);
+    radial-gradient(circle at 50% 42%, rgba(251, 243, 232, 0.96) 0%, rgba(251, 243, 232, 0) 54%),
+    linear-gradient(160deg, #f3e9da 0%, var(--color-cream) 58%, #e7d6c0 100%);
   will-change: opacity, transform;
 
   &__texture {
@@ -33,7 +33,7 @@
   &__particle {
     position: absolute;
     border-radius: 50%;
-    background: radial-gradient(circle, #fff4cf 0%, var(--color-gold) 55%, rgba(212, 175, 55, 0) 100%);
+    background: radial-gradient(circle, #e7c08a 0%, var(--color-gold) 55%, rgba(198, 138, 69, 0) 100%);
     box-shadow: 0 0 10px rgba(var(--color-gold-rgb), 0.55);
   }
 
@@ -41,7 +41,7 @@
     position: absolute;
     overflow: hidden;
     border-radius: 48% 48% 12px 12px / 24% 24% 12px 12px;
-    box-shadow: 0 26px 70px rgba(23, 23, 23, 0.15);
+    box-shadow: 0 26px 70px rgba(46, 30, 21, 0.15);
 
     img {
       width: 100%;
@@ -54,7 +54,7 @@
       position: absolute;
       inset: 0;
       content: '';
-      background: linear-gradient(180deg, rgba(255, 248, 238, 0.12), rgba(255, 248, 238, 0.52));
+      background: linear-gradient(180deg, rgba(232, 216, 195, 0.12), rgba(232, 216, 195, 0.52));
     }
 
     &--1 {

@@ -268,12 +268,12 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
           <svg className="intro__emblem" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
               <linearGradient id={GOLD_ID} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#B88A22" />
-                <stop offset="46%" stopColor="#F3DFA0" />
-                <stop offset="100%" stopColor="#D4AF37" />
+                <stop offset="0%" stopColor="#9C652B" />
+                <stop offset="46%" stopColor="#E6BC82" />
+                <stop offset="100%" stopColor="#C68A45" />
               </linearGradient>
               <mask id={CRESCENT_ID} maskUnits="userSpaceOnUse">
-                <rect width="200" height="200" fill="#fff" />
+                <rect width="200" height="200" fill="#fbf3e8" />
                 <circle cx="107" cy="33" r="14" fill="#000" />
               </mask>
               <g id={MARK_ID}>

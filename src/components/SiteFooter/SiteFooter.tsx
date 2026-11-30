@@ -19,7 +19,7 @@ export function SiteFooter({ copy }: SiteFooterProps) {
   };
 
   return (
-    <motion.footer className="site-footer" {...reveal}>
+    <motion.footer className="site-footer" id="contact" {...reveal}>
       <div className="site-footer__inner container">
         <div className="site-footer__top">
           <div className="site-footer__brand">

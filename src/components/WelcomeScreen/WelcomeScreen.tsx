@@ -13,7 +13,7 @@ interface WelcomeScreenProps {
 }
 
 export function WelcomeScreen({ active }: WelcomeScreenProps) {
-  const [language, setLanguage] = useState<Language>('EN');
+  const [language, setLanguage] = useState<Language>('RU');
   const [searchOpen, setSearchOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -37,6 +37,8 @@ export function WelcomeScreen({ active }: WelcomeScreenProps) {
         onSearchToggle={() => setSearchOpen((open) => !open)}
         onQrClick={() => setQrOpen(true)}
         qrLabel={copy.qrLabel}
+        navMenu={copy.navMenu}
+        navContacts={copy.navContacts}
         query={query}
         onQueryChange={setQuery}
         searchPlaceholder={copy.searchPlaceholder}

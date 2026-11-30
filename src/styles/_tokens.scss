@@ -3,43 +3,78 @@
 // media queries and compile-time calculations.
 
 :root {
-  // Brand palette
-  --color-cream: #fff8ee;
-  --color-green: #0f7a5c;
-  --color-gold: #d4af37;
-  --color-white: #ffffff;
-  --color-dark: #171717;
+  color-scheme: light;
+  accent-color: var(--color-chocolate);
+  scrollbar-color: var(--color-caramel) var(--color-cream-deep);
+
+  // Premium bakery palette — warm cream, light beige, chocolate and caramel.
+  // Legacy green/gold/brown names stay as aliases so every component picks up
+  // the new palette without a mass rename.
+  --color-cream: #f5ebdd;
+  --color-cream-light: #f8f1e7;
+  --color-cream-deep: #e8d8c3;
+  --color-surface: #f7efe3;
+  --color-surface-strong: #f1e3d1;
+  --color-chocolate: #493021;
+  --color-chocolate-deep: #2e1e15;
+  --color-chocolate-soft: #6b4a32;
+  --color-caramel: #c68a45;
+  --color-caramel-light: #e6bc82;
+  --color-caramel-dark: #9c652b;
+  // Warm paper tone — never pure #fff. Used for text on chocolate surfaces.
+  --color-paper: #fbf3e8;
+  --color-dark: #241710;
 
   // Practical extensions of the palette
-  --color-green-deep: #0a4e3b;
-  --color-gold-light: #f3dfa0;
-  --color-gold-dark: #b88a22;
-  --color-ink-soft: rgba(23, 23, 23, 0.62);
-  --color-ink-faint: rgba(23, 23, 23, 0.4);
-  --color-line: rgba(212, 175, 55, 0.28);
-  --color-gold-rgb: 212, 175, 55;
-  --color-green-rgb: 15, 122, 92;
+  --color-brown: var(--color-chocolate);
+  --color-brown-deep: var(--color-chocolate-deep);
+  --color-brown-soft: var(--color-chocolate-soft);
+  --color-brown-rgb: 73, 48, 33;
+  --color-green: var(--color-chocolate);
+  --color-green-deep: var(--color-chocolate-deep);
+  --color-green-soft: var(--color-chocolate-soft);
+  --color-green-rgb: 73, 48, 33;
+  --color-gold: var(--color-caramel);
+  --color-gold-light: var(--color-caramel-light);
+  --color-gold-dark: var(--color-caramel-dark);
+  --color-gold-rgb: 198, 138, 69;
+  --color-ink-soft: rgba(51, 35, 26, 0.72);
+  --color-ink-faint: rgba(51, 35, 26, 0.48);
+  --color-line: rgba(198, 138, 69, 0.32);
 
   // Surface treatments
   --gradient-gold: linear-gradient(
     115deg,
-    var(--color-gold-dark) 0%,
-    var(--color-gold-light) 46%,
-    var(--color-gold) 100%
+    var(--color-caramel-dark) 0%,
+    var(--color-caramel-light) 46%,
+    var(--color-caramel) 100%
+  );
+  --gradient-chocolate: linear-gradient(
+    135deg,
+    var(--color-chocolate-soft) 0%,
+    var(--color-chocolate) 55%,
+    var(--color-chocolate-deep) 100%
   );
   --gradient-cream: radial-gradient(
       circle at 18% 12%,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(255, 255, 255, 0) 46%
+      rgba(251, 243, 232, 0.96) 0%,
+      rgba(251, 243, 232, 0) 46%
     ),
-    linear-gradient(160deg, #fffaf3 0%, var(--color-cream) 52%, #f9efdf 100%);
-  --shadow-soft: 0 22px 60px rgba(23, 23, 23, 0.09);
-  --shadow-lift: 0 32px 90px rgba(15, 122, 92, 0.16);
+    radial-gradient(
+      circle at 86% 18%,
+      rgba(198, 138, 69, 0.2) 0%,
+      rgba(198, 138, 69, 0) 48%
+    ),
+    linear-gradient(160deg, #f7efe3 0%, var(--color-cream) 52%, #eadbc7 100%);
+  --shadow-soft: 0 22px 60px rgba(46, 30, 21, 0.12);
+  --shadow-lift: 0 32px 90px rgba(73, 48, 33, 0.26);
+  --shadow-card: 0 18px 45px rgba(46, 30, 21, 0.1);
 
   // Shape and rhythm
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 32px;
+  --radius-xl: 40px;
   --container-width: 1240px;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --section-space: clamp(4rem, 9vw, 8rem);
@@ -53,11 +88,11 @@
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-$color-cream: #fff8ee;
-$color-green: #0f7a5c;
-$color-gold: #d4af37;
-$color-white: #ffffff;
-$color-dark: #171717;
+$color-cream: #f5ebdd;
+$color-green: #493021;
+$color-gold: #c68a45;
+$color-paper: #fbf3e8;
+$color-dark: #241710;
 
 $bp-sm: 480px;
 $bp-md: 768px;

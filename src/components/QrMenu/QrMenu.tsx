@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { QrCode, X } from 'lucide-react';
@@ -10,17 +10,25 @@ interface QrMenuProps {
   onClose: () => void;
 }
 
+// One permanent QR code for the current site address: it is generated once
+// per visit and reused every time the menu is opened.
+let cachedQr: { url: string; src: string } | null = null;
+
+function getQr(): { url: string; src: string } {
+  if (!cachedQr) {
+    const url = `${window.location.origin}${window.location.pathname}`;
+    cachedQr = {
+      url,
+      src: `https://api.qrserver.com/v1/create-qr-code/?size=224x224&margin=8&color=493021&bgcolor=F5EBDD&data=${encodeURIComponent(url)}`,
+    };
+  }
+  return cachedQr;
+}
+
 export function QrMenu({ copy, onClose }: QrMenuProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const url = useMemo(
-    () => `${window.location.origin}${window.location.pathname}`,
-    [],
-  );
-  const qrSrc = useMemo(
-    () => `https://api.qrserver.com/v1/create-qr-code/?size=224x224&margin=8&data=${encodeURIComponent(url)}`,
-    [url],
-  );
+  const { url, src: qrSrc } = getQr();
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;

@@ -2,9 +2,45 @@
 @use 'reset';
 @use 'typography';
 
+html {
+  scroll-behavior: smooth;
+}
+
 #root {
   min-height: 100vh;
   isolation: isolate;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-caramel) var(--color-cream-deep);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: var(--color-cream-deep);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-cream-deep);
+  border-radius: 999px;
+  background: var(--color-caramel);
+}
+
+::selection {
+  background: rgba(var(--color-green-rgb), 0.18);
+  color: var(--color-green-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .app {

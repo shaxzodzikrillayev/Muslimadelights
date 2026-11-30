@@ -118,7 +118,15 @@ export function MenuSection({ copy, query }: MenuSectionProps) {
       </div>
 
       <AnimatePresence>
-        {selectedItem && <FoodModal key={selectedItem.id} item={selectedItem} onClose={closeModal} />}
+        {selectedItem && (
+          <FoodModal
+            key={selectedItem.id}
+            item={selectedItem}
+            onClose={closeModal}
+            priceLabel={copy.priceLabel}
+            modalNote={copy.modalNote}
+          />
+        )}
       </AnimatePresence>
     </section>
   );

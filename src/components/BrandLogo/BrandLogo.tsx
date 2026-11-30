@@ -18,7 +18,7 @@ export function MarkArtwork({ goldId, crescentMaskId }: ArtworkProps) {
         cy="100"
         r="79.5"
         fill="none"
-        stroke="#0F7A5C"
+        stroke="#493021"
         strokeOpacity="0.26"
         strokeWidth="1"
       />
@@ -44,7 +44,7 @@ export function MarkArtwork({ goldId, crescentMaskId }: ArtworkProps) {
         fontSize="92"
         fontWeight="500"
         letterSpacing="-4"
-        fill="#0F7A5C"
+        fill="#493021"
       >
         H
       </text>
@@ -75,7 +75,7 @@ export function MarkArtwork({ goldId, crescentMaskId }: ArtworkProps) {
       <path
         d="M73 145c0 6 12 10 27 10s27-4 27-10"
         fill="none"
-        stroke="#0F7A5C"
+        stroke="#493021"
         strokeOpacity="0.72"
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -125,12 +125,12 @@ export function LogoMark({
     >
       <defs>
         <linearGradient id={goldId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#B88A22" />
-          <stop offset="46%" stopColor="#F3DFA0" />
-          <stop offset="100%" stopColor="#D4AF37" />
+          <stop offset="0%" stopColor="#9C652B" />
+          <stop offset="46%" stopColor="#E6BC82" />
+          <stop offset="100%" stopColor="#C68A45" />
         </linearGradient>
         <mask id={crescentMaskId} maskUnits="userSpaceOnUse">
-          <rect width="200" height="200" fill="#fff" />
+          <rect width="200" height="200" fill="#fbf3e8" />
           <circle cx="107" cy="33" r="14" fill="#000" />
         </mask>
       </defs>

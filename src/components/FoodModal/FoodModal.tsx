@@ -10,9 +10,11 @@ const EASE_LUX: [number, number, number, number] = [0.22, 1, 0.36, 1];
 interface FoodModalProps {
   item: FoodItem;
   onClose: () => void;
+  priceLabel: string;
+  modalNote: string;
 }
 
-export function FoodModal({ item, onClose }: FoodModalProps) {
+export function FoodModal({ item, onClose, priceLabel, modalNote }: FoodModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const badgeClass = item.badge ? item.badge.toLowerCase().replace(/\s+/g, '-') : '';
@@ -103,13 +105,13 @@ export function FoodModal({ item, onClose }: FoodModalProps) {
           <p className="food-modal__description">{item.description}</p>
 
           <div className="food-modal__price-block">
-            <span>Price</span>
+            <span>{priceLabel}</span>
             <strong>{formatPrice(item.price)}</strong>
           </div>
 
           <p className="food-modal__note">
             <Sparkles size={13} strokeWidth={1.4} aria-hidden="true" />
-            Prepared fresh, served with love
+            {modalNote}
           </p>
         </div>
       </motion.div>

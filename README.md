@@ -1,6 +1,6 @@
 # Home Bakery — Premium Animated QR Menu
 
-A premium, responsive QR menu for Home Bakery. Built with Vite, React, TypeScript, SCSS, Framer Motion and Lucide icons. No cart, checkout, admin panel or backend.
+A premium, responsive catalog and QR menu for Home Bakery. Built with Vite, React, TypeScript, SCSS, Framer Motion and Lucide icons. No cart, checkout, admin panel, backend or order buttons.
 
 ## Scripts
 
@@ -13,8 +13,8 @@ A premium, responsive QR menu for Home Bakery. Built with Vite, React, TypeScrip
 
 - Cinematic, asset-aware intro with three-dish showcase and a guaranteed handoff to the menu.
 - Sticky blur header with RU/UZ/EN switcher, animated search and QR menu button.
-- Parallax hero with floating dessert imagery, gold dust and smooth Explore Menu scrolling.
-- Full 17-dish catalog with optimized local photography, UZS prices, badges and details modals.
+- Parallax hero with floating dessert imagery, caramel dust and smooth Explore Menu scrolling.
+- Full 41-product catalog (31 signature items plus 10 instant noodles) with a unique local photo for every product, sum prices, badges and detail modals.
 - Animated category filtering, global search, empty state, staggered cards and scroll reveals.
 - Working QR code that opens the current menu URL on a phone.
 - Premium footer with logo, tagline, social/contact placeholders and opening hours.

@@ -6,5 +6,5 @@
       <feFuncA type="table" tableValues="0 0.13" />
     </feComponentTransfer>
   </filter>
-  <rect width="180" height="180" filter="url(#grain)" fill="#171717" />
+  <rect width="180" height="180" filter="url(#grain)" fill="#493021" />
 </svg>

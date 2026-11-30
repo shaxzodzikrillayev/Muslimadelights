@@ -19,6 +19,8 @@ interface SiteHeaderProps {
   query: string;
   onQueryChange: (query: string) => void;
   searchPlaceholder: string;
+  navMenu: string;
+  navContacts: string;
 }
 
 export function SiteHeader({
@@ -32,6 +34,8 @@ export function SiteHeader({
   query,
   onQueryChange,
   searchPlaceholder,
+  navMenu,
+  navContacts,
 }: SiteHeaderProps) {
   const scrolled = useScrolled(32);
   const isMobile = useMediaQuery('(max-width: 640px)');
@@ -46,6 +50,11 @@ export function SiteHeader({
     >
       <div className="site-header__inner container">
         <BrandLogo compact idPrefix="hb-site-header" />
+
+        <nav className="site-header__nav" aria-label={navMenu}>
+          <a href="#menu">{navMenu}</a>
+          <a href="#contact">{navContacts}</a>
+        </nav>
 
         <AnimatePresence initial={false}>
           {searchOpen && (
