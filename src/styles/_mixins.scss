@@ -7,7 +7,7 @@
 }
 
 @mixin up($breakpoint) {
-  @media (min-width: $breakpoint + 1px) {
+  @media (min-width: calc($breakpoint + 1px)) {
     @content;
   }
 }

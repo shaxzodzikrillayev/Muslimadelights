@@ -22,6 +22,7 @@ export interface UIStrings {
   navMenu: string;
   navContacts: string;
   priceLabel: string;
+  priceTba: string;
   modalNote: string;
   footerVisit: string;
   footerContact: string;
@@ -57,6 +58,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     navMenu: 'Меню',
     navContacts: 'Контакты',
     priceLabel: 'Цена',
+    priceTba: 'Цена уточняется',
     modalNote: 'Готовим свежим каждый день',
     footerVisit: 'Мы в сети',
     footerContact: 'Контакты',
@@ -81,12 +83,14 @@ export const UI_COPY: Record<Language, UIStrings> = {
       Drinks: 'Напитки',
     },
   },
+
   UZ: {
     heroEyebrow: 'Uy nonvoyxonasi · har kuni',
     heroTitle: "Baxtning ta'mi har bir bo'lakda",
     heroTitleLead: "Baxtning ta'mi",
     heroTitleAccent: "har bir bo'lakda",
-    heroSubtitle: 'Yangi pishiriqlar, shirinliklar va sevimli taomlar — bitta menyuda.',
+    heroSubtitle:
+      'Yangi pishiriqlar, shirinliklar va sevimli taomlar — bitta menyuda.',
     heroButton: "Menyuni ochish",
     heroNote: "Har kuni g'amxo'rlik bilan tayyorlaymiz",
     menuEyebrow: 'Katalog',
@@ -101,6 +105,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     navMenu: 'Menyu',
     navContacts: 'Aloqa',
     priceLabel: 'Narxi',
+    priceTba: 'Narx aniqlanmoqda',
     modalNote: 'Har kuni yangidan tayyorlanadi',
     footerVisit: 'Ijtimoiy tarmoqlar',
     footerContact: 'Aloqa',
@@ -125,12 +130,14 @@ export const UI_COPY: Record<Language, UIStrings> = {
       Drinks: 'Ichimliklar',
     },
   },
+
   EN: {
     heroEyebrow: 'Home bakery · baked every morning',
     heroTitle: 'A little taste of happiness in every bite',
     heroTitleLead: 'A little taste of happiness',
     heroTitleAccent: 'in every bite',
-    heroSubtitle: 'Fresh pastries, sweets and favourite dishes — all in one menu.',
+    heroSubtitle:
+      'Fresh pastries, sweets and favourite dishes — all in one menu.',
     heroButton: 'Explore the menu',
     heroNote: 'Made fresh every day with care',
     menuEyebrow: 'The catalogue',
@@ -145,6 +152,7 @@ export const UI_COPY: Record<Language, UIStrings> = {
     navMenu: 'Menu',
     navContacts: 'Contact',
     priceLabel: 'Price',
+    priceTba: 'Price to be confirmed',
     modalNote: 'Prepared fresh every day',
     footerVisit: 'Find us',
     footerContact: 'Contact',

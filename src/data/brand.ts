@@ -44,4 +44,3 @@ export const DESSERT_IMAGES: readonly DessertImage[] = [
 /** Assets that must be ready before the intro hands over to the site. */
 export const CRITICAL_ASSETS: string[] = DESSERT_IMAGES.map((dessert) => dessert.src);
 
-export const CONTACT_PHONE = '+998 90 806 28 82';
