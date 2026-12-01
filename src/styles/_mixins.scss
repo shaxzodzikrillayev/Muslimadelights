@@ -1,5 +1,9 @@
 @use 'tokens' as t;
 
+// ==============================
+// RESPONSIVE
+// ==============================
+
 @mixin down($breakpoint) {
   @media (max-width: $breakpoint) {
     @content;
@@ -7,17 +11,38 @@
 }
 
 @mixin up($breakpoint) {
-  @media (min-width: calc($breakpoint + 1px)) {
+  @media (min-width: $breakpoint) {
     @content;
   }
 }
 
+// ==============================
+// TYPOGRAPHY
+// ==============================
+
 @mixin gold-text {
   color: transparent;
-  background: var(--gradient-gold);
+  background: linear-gradient(
+    135deg,
+    #fff3c4 0%,
+    #d4af37 35%,
+    #f5d76e 55%,
+    #aa8525 100%
+  );
   background-clip: text;
   -webkit-background-clip: text;
 }
+
+@mixin gradient-text($gradient: var(--gradient-gold)) {
+  color: transparent;
+  background: $gradient;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+// ==============================
+// BORDERS
+// ==============================
 
 @mixin hairline($color: var(--color-line)) {
   height: 1px;
@@ -25,7 +50,110 @@
   background: $color;
 }
 
+@mixin border-glow {
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+  }
+}
+
+// ==============================
+// FOCUS
+// ==============================
+
 @mixin focus-ring {
   outline: 2px solid rgba(var(--color-gold-rgb), 0.75);
   outline-offset: 4px;
+}
+
+// ==============================
+// GLASS
+// ==============================
+
+@mixin glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+// ==============================
+// BUTTON
+// ==============================
+
+@mixin premium-button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+// ==============================
+// CARD
+// ==============================
+
+@mixin premium-card {
+  @include glass;
+  @include border-glow;
+
+  border-radius: 24px;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+// ==============================
+// SCROLLBAR
+// ==============================
+
+@mixin custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.5) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.5);
+    border-radius: 20px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+// ==============================
+// ANIMATION
+// ==============================
+
+@mixin smooth {
+  transition: all 0.3s ease;
+}
+
+@mixin hover-lift {
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
 }

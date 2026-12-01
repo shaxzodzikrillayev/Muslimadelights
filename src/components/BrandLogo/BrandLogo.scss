@@ -2,98 +2,167 @@
 @use '../../styles/mixins' as m;
 
 .brand-logo {
+  position: relative;
+
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
+
+  gap: 0.9rem;
+
   text-align: center;
 
   &__mark {
+    display: block;
+
     width: clamp(5.5rem, 13vw, 8.5rem);
     height: auto;
-    filter: drop-shadow(0 14px 24px rgba(var(--color-gold-rgb), 0.2));
+
+    filter:
+      drop-shadow(0 8px 12px rgba(46, 30, 21, 0.12))
+      drop-shadow(0 14px 28px rgba(var(--color-gold-rgb), 0.22));
+
+    transition:
+      transform 0.7s var(--ease-lux),
+      filter 0.7s var(--ease-lux);
+
+    &:hover {
+      transform: translateY(-4px) scale(1.035);
+
+      filter:
+        drop-shadow(0 12px 18px rgba(46, 30, 21, 0.14))
+        drop-shadow(0 18px 36px rgba(var(--color-gold-rgb), 0.32));
+    }
   }
 
   &__identity {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.3rem;
+
+    gap: 0.4rem;
   }
 
   &__name {
+    color: var(--color-chocolate);
+
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+    font-size: clamp(1.5rem, 3.4vw, 2.2rem);
     font-weight: 500;
+
     letter-spacing: 0.36em;
     line-height: 1;
+
     text-indent: 0.36em;
-    color: var(--color-dark);
+
+    text-shadow: 0 2px 18px rgba(var(--color-gold-rgb), 0.1);
   }
 
   &__divider {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+
+    gap: 0.55rem;
+
     width: 100%;
     min-width: 8rem;
+
+    margin: 0.15rem 0;
 
     &::before,
     &::after {
       flex: 1;
+
       height: 1px;
+
       content: '';
-      background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(var(--color-gold-rgb), 0.9),
+        transparent
+      );
     }
 
     i {
-      width: 4px;
-      height: 4px;
+      width: 5px;
+      height: 5px;
+
       background: var(--color-gold);
+
       transform: rotate(45deg);
+
+      box-shadow: 0 0 10px rgba(var(--color-gold-rgb), 0.35);
     }
   }
 
   &__subname {
-    color: var(--color-green);
+    color: var(--color-chocolate-soft);
+
+    font-family: var(--font-body);
     font-size: 0.62rem;
-    font-weight: 500;
+    font-weight: 600;
+
     letter-spacing: 0.58em;
     line-height: 1;
+
     text-indent: 0.58em;
+    text-transform: uppercase;
   }
 
   &__tagline {
+    margin-top: 0.15rem;
+
     color: var(--color-ink-soft);
+
     font-family: var(--font-display);
     font-size: 1.15rem;
     font-style: italic;
+
+    letter-spacing: 0.015em;
   }
 
+  // Compact logo for header
   &--compact {
     flex-direction: row;
-    gap: 0.7rem;
+
+    gap: 0.75rem;
+
     text-align: left;
 
     .brand-logo__mark {
-      width: 2.75rem;
+      width: 2.85rem;
       flex: none;
-      filter: none;
+
+      filter: drop-shadow(
+        0 5px 10px rgba(var(--color-gold-rgb), 0.16)
+      );
+
+      &:hover {
+        transform: none;
+      }
     }
 
     .brand-logo__identity {
       align-items: flex-start;
-      gap: 0.16rem;
+
+      gap: 0.2rem;
     }
 
     .brand-logo__name {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
+
       letter-spacing: 0.3em;
       text-indent: 0.3em;
     }
 
     .brand-logo__divider {
       min-width: 4.5rem;
+
+      gap: 0.35rem;
+
+      margin: 0.05rem 0;
 
       i {
         width: 3px;
@@ -103,26 +172,49 @@
 
     .brand-logo__subname {
       font-size: 0.48rem;
+
       letter-spacing: 0.46em;
       text-indent: 0.46em;
+    }
+
+    .brand-logo__tagline {
+      display: none;
     }
   }
 }
 
+// Mobile
 @include m.down(t.$bp-sm) {
   .brand-logo {
+    gap: 0.7rem;
+
     &__mark {
       width: 5rem;
     }
 
     &__name {
+      font-size: 1.45rem;
+
       letter-spacing: 0.28em;
       text-indent: 0.28em;
     }
 
     &__subname {
+      font-size: 0.58rem;
+
       letter-spacing: 0.44em;
       text-indent: 0.44em;
     }
+
+    &__tagline {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo__mark {
+    transition: none;
   }
 }

@@ -4,24 +4,44 @@
 .food-card {
   position: relative;
   height: 100%;
+
   border: 1px solid rgba(var(--color-gold-rgb), 0.24);
   border-radius: var(--radius-md);
-  background: rgba(251, 243, 232, 0.76);
-  box-shadow: 0 14px 38px rgba(46, 30, 21, 0.055);
+
+  background: linear-gradient(
+    155deg,
+    rgba(255, 252, 247, 0.92) 0%,
+    rgba(251, 243, 232, 0.82) 100%
+  );
+
+  box-shadow:
+    0 14px 38px rgba(46, 30, 21, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+  overflow: hidden;
+
   transition:
-    border-color 0.4s var(--ease-lux),
-    box-shadow 0.4s var(--ease-lux),
-    background-color 0.4s var(--ease-lux);
+    border-color 0.45s var(--ease-lux),
+    box-shadow 0.45s var(--ease-lux),
+    background-color 0.45s var(--ease-lux),
+    transform 0.45s var(--ease-lux);
 
   &:hover,
   &:focus-within {
-    border-color: rgba(var(--color-gold-rgb), 0.6);
+    border-color: rgba(var(--color-gold-rgb), 0.62);
+
     background: var(--color-paper);
-    box-shadow: 0 26px 60px rgba(var(--color-green-rgb), 0.18);
+
+    box-shadow:
+      0 26px 60px rgba(46, 30, 21, 0.12),
+      0 8px 24px rgba(var(--color-gold-rgb), 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+    transform: translateY(-5px);
 
     .food-card__image {
-      transform: scale(1.06);
-      filter: saturate(1.07) contrast(1.02);
+      transform: scale(1.07);
+      filter: saturate(1.08) contrast(1.03);
     }
 
     .food-card__view {
@@ -30,84 +50,153 @@
     }
 
     .food-card__details {
-      background: var(--color-green);
-      border-color: var(--color-green);
+      background: var(--color-chocolate);
+      border-color: var(--color-chocolate);
       color: var(--color-paper);
+      transform: rotate(45deg);
+    }
+
+    .food-card__category::before {
+      transform: scale(1.5);
+      box-shadow: 0 0 10px rgba(var(--color-gold-rgb), 0.5);
     }
   }
 
   &__button {
     display: block;
+
     width: 100%;
     height: 100%;
+
     padding: 0.55rem;
+
     border: 0;
     border-radius: inherit;
+
     background: transparent;
     color: inherit;
+
     text-align: left;
     cursor: pointer;
 
     &:focus-visible {
-      outline: 2px solid var(--color-green);
+      outline: 2px solid var(--color-gold);
       outline-offset: 4px;
     }
   }
 
   &__image-wrap {
     position: relative;
+
     display: block;
-    margin-top: 1rem;
+
+    margin-top: 0.65rem;
+
     aspect-ratio: 1 / 0.78;
+
     overflow: hidden;
+
     border-radius: 15px;
-    background: linear-gradient(150deg, #efe2d1, #e2d0ba);
+
+    background:
+      radial-gradient(
+        circle at 50% 40%,
+        rgba(255, 252, 247, 0.9),
+        transparent 70%
+      ),
+      linear-gradient(150deg, #efe2d1, #e2d0ba);
+
     isolation: isolate;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+
+      content: '';
+
+      border: 1px solid rgba(var(--color-gold-rgb), 0.12);
+      border-radius: inherit;
+
+      z-index: 2;
+      pointer-events: none;
+    }
 
     &::after {
       position: absolute;
       inset: 0;
+
       content: '';
+
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(251, 243, 232, 0.06) 45%, rgba(46, 30, 21, 0.09) 100%);
+
+      background:
+        linear-gradient(
+          180deg,
+          rgba(251, 243, 232, 0.02) 45%,
+          rgba(46, 30, 21, 0.1) 100%
+        );
+
+      z-index: 1;
     }
   }
 
   &__image {
     display: block;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: center;
+
     filter: saturate(1.02);
-    transition: transform 0.8s var(--ease-lux), filter 0.5s var(--ease-lux);
+
+    transition:
+      transform 0.8s var(--ease-lux),
+      filter 0.5s var(--ease-lux);
   }
 
   &__badge {
     position: absolute;
     top: 0.7rem;
     left: 0.7rem;
-    z-index: 2;
-    padding: 0.38rem 0.7rem;
-    border: 1px solid rgba(251, 243, 232, 0.5);
+    z-index: 3;
+
+    padding: 0.4rem 0.72rem;
+
+    border: 1px solid rgba(251, 243, 232, 0.55);
     border-radius: 999px;
-    background: rgba(251, 243, 232, 0.9);
+
+    background: rgba(251, 243, 232, 0.92);
+
     color: var(--color-gold-dark);
+
     font-size: 0.53rem;
     font-weight: 700;
+
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    backdrop-filter: blur(6px);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow: 0 5px 15px rgba(46, 30, 21, 0.06);
 
     &--new,
     &--best-seller {
-      background: var(--color-green);
+      background: var(--color-chocolate);
+
       color: var(--color-paper);
+
+      border-color: rgba(var(--color-gold-rgb), 0.35);
     }
 
     &--special {
-      background: rgba(251, 243, 232, 0.92);
-      color: var(--color-green-deep);
+      background: rgba(251, 243, 232, 0.95);
+
+      color: var(--color-chocolate);
+
+      border-color: rgba(var(--color-gold-rgb), 0.55);
     }
   }
 
@@ -115,17 +204,27 @@
     position: absolute;
     right: 0.7rem;
     bottom: 0.7rem;
-    z-index: 2;
+    z-index: 3;
+
     display: grid;
     place-items: center;
+
     width: 2.2rem;
     height: 2.2rem;
+
     border: 1px solid rgba(251, 243, 232, 0.85);
     border-radius: 50%;
-    background: rgba(251, 243, 232, 0.9);
-    color: var(--color-green);
+
+    background: rgba(251, 243, 232, 0.94);
+
+    color: var(--color-chocolate);
+
     opacity: 0;
+
     transform: translate(5px, 5px);
+
+    box-shadow: 0 8px 22px rgba(46, 30, 21, 0.12);
+
     transition:
       opacity 0.35s var(--ease-lux),
       transform 0.35s var(--ease-lux);
@@ -133,46 +232,69 @@
 
   &__body {
     display: block;
+
     padding: 1.15rem 0.7rem 0.65rem;
   }
 
   &__category {
     display: inline-flex;
     align-items: center;
+
     gap: 0.4rem;
+
     color: var(--color-gold-dark);
+
     font-size: 0.55rem;
     font-weight: 700;
+
     letter-spacing: 0.16em;
     text-transform: uppercase;
 
     &::before {
       width: 4px;
       height: 4px;
+
       border-radius: 50%;
+
       background: var(--color-gold);
+
       content: '';
+
+      transition:
+        transform 0.35s var(--ease-lux),
+        box-shadow 0.35s var(--ease-lux);
     }
   }
 
   &__name {
     display: block;
-    margin-top: 0.5rem;
-    color: var(--color-dark);
+
+    margin-top: 0.55rem;
+
+    color: var(--color-chocolate);
+
     font-family: var(--font-display);
     font-size: clamp(1.35rem, 2vw, 1.55rem);
     font-weight: 600;
+
     line-height: 1.15;
+    letter-spacing: -0.025em;
   }
 
   &__description {
     display: -webkit-box;
+
     overflow: hidden;
+
     min-height: 2.5rem;
-    margin-top: 0.5rem;
+
+    margin-top: 0.55rem;
+
     color: var(--color-ink-soft);
+
     font-size: 0.74rem;
-    line-height: 1.6;
+    line-height: 1.7;
+
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
@@ -181,39 +303,59 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 0.5rem;
+
     margin-top: 1rem;
     padding-top: 0.85rem;
+
     border-top: 1px solid rgba(var(--color-gold-rgb), 0.22);
   }
 
   &__price {
-    color: var(--color-green-deep);
+    color: var(--color-chocolate);
+
     font-size: 0.86rem;
     font-weight: 700;
+
     letter-spacing: 0.01em;
     white-space: nowrap;
+
     font-variant-numeric: tabular-nums;
   }
 
   &__details {
     display: grid;
     place-items: center;
+
     width: 1.85rem;
     height: 1.85rem;
+
     flex: none;
+
     border: 1px solid rgba(var(--color-gold-rgb), 0.4);
     border-radius: 50%;
-    color: var(--color-green);
+
+    background: rgba(var(--color-gold-rgb), 0.04);
+
+    color: var(--color-chocolate);
+
     transition:
       background-color 0.35s var(--ease-lux),
       border-color 0.35s var(--ease-lux),
-      color 0.35s var(--ease-lux);
+      color 0.35s var(--ease-lux),
+      transform 0.35s var(--ease-lux);
   }
 }
 
+// Mobile
 @include m.down(t.$bp-sm) {
   .food-card {
+    &:hover,
+    &:focus-within {
+      transform: translateY(-2px);
+    }
+
     &__body {
       padding: 1rem 0.65rem 0.6rem;
     }
@@ -221,14 +363,26 @@
     &__name {
       font-size: 1.4rem;
     }
+
+    &__view {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
+// Accessibility
 @media (prefers-reduced-motion: reduce) {
   .food-card,
   .food-card__image,
   .food-card__view,
-  .food-card__details {
+  .food-card__details,
+  .food-card__category::before {
     transition: none;
+  }
+
+  .food-card:hover,
+  .food-card:focus-within {
+    transform: none;
   }
 }
