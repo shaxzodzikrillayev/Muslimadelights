@@ -25,17 +25,17 @@ export interface DessertImage {
 
 export const DESSERT_IMAGES: readonly DessertImage[] = [
   {
-    src: image('croissant'),
+    src: image('vatriujka'),
+    alt: 'Ватрушка с творожной начинкой',
+    label: 'Домашняя выпечка',
+  },
+  {
+    src: image('kruasan'),
     alt: 'Свежеиспечённый круасан',
     label: 'Свежая выпечка',
   },
   {
-    src: image('eclair'),
-    alt: 'Эклер с нежным кремом',
-    label: 'Десерты',
-  },
-  {
-    src: image('samsa-meat'),
+    src: image('meatsomsa'),
     alt: 'Сомса с мясной начинкой',
     label: 'Национальная выпечка',
   },

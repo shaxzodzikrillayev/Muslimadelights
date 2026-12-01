@@ -11,23 +11,23 @@
 // CORE COLORS
 // ================================================
 
-  --color-cream: #f3e8d8;
-  --color-cream-light: #fcf7ef;
-  --color-cream-deep: #e6d2bb;
+  --color-cream: #efe2d0;
+  --color-cream-light: #faf3e8;
+  --color-cream-deep: #ddcab1;
 
-  --color-surface: #fffaf3;
-  --color-surface-strong: #ead9c4;
+  --color-surface: #fcf7ef;
+  --color-surface-strong: #e2d0b8;
 
-  --color-chocolate: #3a2418;
-  --color-chocolate-deep: #1f130d;
-  --color-chocolate-soft: #65442e;
+  --color-chocolate: #3e2b1f;
+  --color-chocolate-deep: #211610;
+  --color-chocolate-soft: #6a4e3a;
 
-  --color-caramel: #c58a48;
-  --color-caramel-light: #e9c18c;
-  --color-caramel-dark: #94602d;
+  --color-caramel: #a27c58;
+  --color-caramel-light: #d9c3a6;
+  --color-caramel-dark: #7b5738;
 
-  --color-paper: #fffaf2;
-  --color-dark: #20140e;
+  --color-paper: #fdf8f1;
+  --color-dark: #261a12;
 
 // ================================================
 // RGB COLORS
@@ -36,23 +36,26 @@
   --color-brown: var(--color-chocolate);
   --color-brown-deep: var(--color-chocolate-deep);
   --color-brown-soft: var(--color-chocolate-soft);
-  --color-brown-rgb: 58, 36, 24;
+  --color-brown-rgb: 62, 43, 31;
 
   --color-green: var(--color-chocolate);
   --color-green-deep: var(--color-chocolate-deep);
   --color-green-soft: var(--color-chocolate-soft);
-  --color-green-rgb: 58, 36, 24;
+  --color-green-rgb: 62, 43, 31;
 
   --color-gold: var(--color-caramel);
   --color-gold-light: var(--color-caramel-light);
   --color-gold-dark: var(--color-caramel-dark);
-  --color-gold-rgb: 197, 138, 72;
+  --color-gold-rgb: 162, 124, 88;
 
-  --color-ink-soft: rgba(32, 20, 14, 0.72);
-  --color-ink-faint: rgba(32, 20, 14, 0.45);
+  --color-chocolate-rgb: 62, 43, 31;
+  --color-caramel-rgb: 162, 124, 88;
 
-  --color-line: rgba(148, 96, 45, 0.22);
-  --color-line-strong: rgba(148, 96, 45, 0.4);
+  --color-ink-soft: rgba(38, 26, 18, 0.72);
+  --color-ink-faint: rgba(38, 26, 18, 0.45);
+
+  --color-line: rgba(123, 87, 56, 0.22);
+  --color-line-strong: rgba(123, 87, 56, 0.4);
 
 // ================================================
 // GRADIENTS
@@ -60,37 +63,37 @@
 
   --gradient-gold: linear-gradient(
     120deg,
-    #94602d 0%,
-    #e9c18c 35%,
-    #c58a48 65%,
-    #f4d7ad 100%
+    #7b5738 0%,
+    #d9c3a6 35%,
+    #a27c58 65%,
+    #e8d8c2 100%
   );
 
   --gradient-chocolate: linear-gradient(
     135deg,
-    #65442e 0%,
-    #3a2418 50%,
-    #1f130d 100%
+    #6a4e3a 0%,
+    #3e2b1f 50%,
+    #211610 100%
   );
 
   --gradient-cream: linear-gradient(
     135deg,
-    #fcf7ef 0%,
-    #f3e8d8 55%,
-    #e6d2bb 100%
+    #faf3e8 0%,
+    #efe2d0 55%,
+    #ddcab1 100%
   );
 
   --gradient-surface: linear-gradient(
     145deg,
-    rgba(255, 250, 243, 0.95),
-    rgba(243, 232, 216, 0.88)
+    rgba(253, 248, 241, 0.95),
+    rgba(239, 226, 208, 0.88)
   );
 
   --gradient-overlay: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(31, 19, 13, 0.2) 50%,
-    rgba(31, 19, 13, 0.88) 100%
+    rgba(33, 22, 16, 0.2) 50%,
+    rgba(33, 22, 16, 0.88) 100%
   );
 
 // ================================================
@@ -98,21 +101,21 @@
 // ================================================
 
   --shadow-soft:
-    0 10px 30px rgba(31, 19, 13, 0.06),
-    0 30px 80px rgba(31, 19, 13, 0.08);
+    0 10px 30px rgba(33, 22, 16, 0.06),
+    0 30px 80px rgba(33, 22, 16, 0.08);
 
   --shadow-lift:
-    0 20px 50px rgba(31, 19, 13, 0.12),
-    0 40px 100px rgba(31, 19, 13, 0.2);
+    0 20px 50px rgba(33, 22, 16, 0.12),
+    0 40px 100px rgba(33, 22, 16, 0.2);
 
   --shadow-card:
-    0 12px 30px rgba(31, 19, 13, 0.07);
+    0 12px 30px rgba(33, 22, 16, 0.07);
 
   --shadow-hover:
-    0 25px 55px rgba(31, 19, 13, 0.14);
+    0 25px 55px rgba(33, 22, 16, 0.14);
 
   --shadow-glow:
-    0 0 40px rgba(197, 138, 72, 0.14);
+    0 0 40px rgba(162, 124, 88, 0.14);
 
 // ================================================
 // BORDERS
@@ -182,11 +185,11 @@
 // SASS VARIABLES
 // ================================================
 
-$color-cream: #f3e8d8;
-$color-green: #3a2418;
-$color-gold: #c58a48;
-$color-paper: #fffaf2;
-$color-dark: #20140e;
+$color-cream: #efe2d0;
+$color-green: #3e2b1f;
+$color-gold: #a27c58;
+$color-paper: #fdf8f1;
+$color-dark: #261a12;
 
 $bp-sm: 480px;
 $bp-md: 768px;

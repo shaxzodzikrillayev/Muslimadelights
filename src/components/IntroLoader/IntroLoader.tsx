@@ -268,9 +268,9 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
           <svg className="intro__emblem" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
               <linearGradient id={GOLD_ID} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#9C652B" />
-                <stop offset="46%" stopColor="#E6BC82" />
-                <stop offset="100%" stopColor="#C68A45" />
+                <stop offset="0%" stopColor="#7B5738" />
+                <stop offset="46%" stopColor="#D9C3A6" />
+                <stop offset="100%" stopColor="#A27C58" />
               </linearGradient>
               <mask id={CRESCENT_ID} maskUnits="userSpaceOnUse">
                 <rect width="200" height="200" fill="#fbf3e8" />

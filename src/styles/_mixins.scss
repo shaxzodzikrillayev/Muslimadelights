@@ -24,10 +24,10 @@
   color: transparent;
   background: linear-gradient(
     135deg,
-    #fff3c4 0%,
-    #d4af37 35%,
-    #f5d76e 55%,
-    #aa8525 100%
+    #c4a582 0%,
+    #a27c58 32%,
+    #7b5738 68%,
+    #4f3524 100%
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -51,12 +51,12 @@
 }
 
 @mixin border-glow {
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(162, 124, 88, 0.25);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    border-color: rgba(212, 175, 55, 0.6);
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+    border-color: rgba(162, 124, 88, 0.6);
+    box-shadow: 0 0 20px rgba(162, 124, 88, 0.08);
   }
 }
 
@@ -94,7 +94,7 @@
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+    box-shadow: 0 10px 30px rgba(162, 124, 88, 0.15);
   }
 
   &:active {
@@ -126,14 +126,14 @@
 
 @mixin custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 175, 55, 0.5) transparent;
+  scrollbar-color: rgba(162, 124, 88, 0.5) transparent;
 
   &::-webkit-scrollbar {
     width: 6px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: rgba(212, 175, 55, 0.5);
+    background: rgba(162, 124, 88, 0.5);
     border-radius: 20px;
   }
 
