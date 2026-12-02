@@ -110,7 +110,11 @@ export function SiteHeader({
                   <motion.span
                     className="language-switch__active"
                     layoutId="hb-language-active"
-                    transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: EASE_SOFT }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32, mass: 0.65 }
+                    }
                   />
                 )}
                 <span>{item}</span>
@@ -137,11 +141,31 @@ export function SiteHeader({
             aria-label={searchOpen ? 'Close search' : 'Open search'}
             aria-expanded={searchOpen}
           >
-            {searchOpen ? (
-              <X size={18} strokeWidth={1.5} aria-hidden="true" />
-            ) : (
-              <Search size={18} strokeWidth={1.5} aria-hidden="true" />
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={searchOpen ? 'close' : 'open'}
+                className="site-header__search-icon"
+                aria-hidden="true"
+                initial={{
+                  opacity: 0,
+                  scale: 0.65,
+                  rotate: prefersReducedMotion ? 0 : searchOpen ? -80 : 80,
+                }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.65,
+                  rotate: prefersReducedMotion ? 0 : searchOpen ? 80 : -80,
+                }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: EASE_SOFT }}
+              >
+                {searchOpen ? (
+                  <X size={18} strokeWidth={1.5} aria-hidden="true" />
+                ) : (
+                  <Search size={18} strokeWidth={1.5} aria-hidden="true" />
+                )}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>

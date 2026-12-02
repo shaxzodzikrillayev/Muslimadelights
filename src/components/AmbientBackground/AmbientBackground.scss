@@ -1,0 +1,145 @@
+@use '../../styles/tokens' as t;
+@use '../../styles/mixins' as m;
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.ambient__blob {
+  position: absolute;
+
+  display: block;
+
+  border-radius: 50%;
+
+  opacity: 0.5;
+
+  mix-blend-mode: multiply;
+
+  will-change: transform;
+
+  &--one {
+    top: -18rem;
+    right: -16rem;
+
+    width: min(60vw, 54rem);
+    height: min(60vw, 54rem);
+
+    background: radial-gradient(
+      circle,
+      rgba(var(--color-gold-rgb), 0.22) 0%,
+      rgba(var(--color-gold-rgb), 0.06) 42%,
+      transparent 70%
+    );
+
+    animation: ambient-drift-one 24s ease-in-out infinite alternate;
+  }
+
+  &--two {
+    bottom: -22rem;
+    left: -20rem;
+
+    width: min(70vw, 62rem);
+    height: min(70vw, 62rem);
+
+    background: radial-gradient(
+      circle,
+      rgba(232, 216, 198, 0.6) 0%,
+      rgba(var(--color-gold-rgb), 0.08) 46%,
+      transparent 72%
+    );
+
+    animation: ambient-drift-two 28s ease-in-out infinite alternate;
+  }
+
+  &--three {
+    top: 34%;
+    left: -14rem;
+
+    width: min(36vw, 32rem);
+    height: min(36vw, 32rem);
+
+    background: radial-gradient(
+      circle,
+      rgba(255, 250, 243, 0.72) 0%,
+      rgba(232, 216, 198, 0.22) 46%,
+      transparent 72%
+    );
+
+    animation: ambient-drift-three 20s ease-in-out infinite alternate;
+  }
+
+  &--four {
+    right: -12rem;
+    bottom: 18%;
+
+    width: min(32vw, 28rem);
+    height: min(32vw, 28rem);
+
+    background: radial-gradient(
+      circle,
+      rgba(var(--color-gold-rgb), 0.16) 0%,
+      transparent 68%
+    );
+
+    animation: ambient-drift-four 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambient-drift-one {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-4rem, 3rem, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-drift-two {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+
+  to {
+    transform: translate3d(5rem, -3rem, 0) scale(0.96);
+  }
+}
+
+@keyframes ambient-drift-three {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(3rem, -5rem, 0) scale(1.1);
+  }
+}
+
+@keyframes ambient-drift-four {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+
+  to {
+    transform: translate3d(-3rem, 4rem, 0) scale(1.06);
+  }
+}
+
+@include m.down(t.$bp-md) {
+  .ambient__blob {
+    opacity: 0.38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient__blob {
+    animation: none;
+  }
+}

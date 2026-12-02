@@ -66,7 +66,7 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
   const startedAt = useRef(performance.now());
   const completed = useRef(false);
 
-  const { ready } = useAssetPreloader(CRITICAL_ASSETS, {
+  const { progress, ready } = useAssetPreloader(CRITICAL_ASSETS, {
     minDuration: prefersReducedMotion ? 500 : 1500,
     maxWait: prefersReducedMotion ? 1400 : 1800,
   });
@@ -247,6 +247,19 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
         transition={{ duration: prefersReducedMotion ? 0.25 : 0.5, ease: EASE_LUX }}
       >
         <div className="intro__emblem-wrap">
+          {!prefersReducedMotion && (
+            <motion.span
+              className="intro__orbit"
+              aria-hidden="true"
+              initial={{ opacity: 0, rotate: 0 }}
+              animate={{ opacity: flags.settled ? 0.7 : 0, rotate: flags.settled ? 360 : 0 }}
+              transition={{
+                opacity: { duration: 0.8, ease: EASE_SOFT },
+                rotate: { duration: 34, repeat: Infinity, ease: 'linear' },
+              }}
+            />
+          )}
+
           <motion.span
             className="intro__glow"
             aria-hidden="true"
@@ -359,6 +372,25 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
             transition={{ duration: motionDuration ?? 0.6, ease: EASE_SOFT }}
           />
         </div>
+      </motion.div>
+
+      <motion.div
+        className="intro__progress"
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: flags.rule ? 1 : 0 }}
+        transition={{ duration: motionDuration ?? 0.4 }}
+      >
+        <motion.span
+          className="intro__progress-fill"
+          initial={{ scaleX: 0.04 }}
+          animate={{ scaleX: Math.max(0.04, progress / 100) }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { type: 'spring', stiffness: 110, damping: 24, mass: 0.45 }
+          }
+        />
       </motion.div>
 
       <span className="visually-hidden" aria-live="polite">

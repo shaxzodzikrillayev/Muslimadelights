@@ -1,0 +1,32 @@
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 70;
+
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(var(--color-gold-rgb), 0.2),
+    var(--color-gold) 45%,
+    var(--color-caramel-dark) 100%
+  );
+
+  box-shadow:
+    0 0 10px rgba(var(--color-gold-rgb), 0.5),
+    0 0 22px rgba(var(--color-gold-rgb), 0.2);
+
+  transform-origin: 0 50%;
+
+  pointer-events: none;
+
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    box-shadow: none;
+  }
+}

@@ -11,14 +11,24 @@ interface FoodModalProps {
   item: FoodItem;
   onClose: () => void;
   priceLabel: string;
+  priceFallback: string;
   modalNote: string;
 }
 
-export function FoodModal({ item, onClose, priceLabel, modalNote }: FoodModalProps) {
+export function FoodModal({ item, onClose, priceLabel, priceFallback, modalNote }: FoodModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const badgeClass = item.badge ? item.badge.toLowerCase().replace(/\s+/g, '-') : '';
   const titleId = `food-modal-title-${item.id}`;
+  const reveal = (delay: number) => ({
+    initial: { opacity: 0, y: prefersReducedMotion ? 0 : 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: prefersReducedMotion ? 0 : 0.6,
+      delay: prefersReducedMotion ? 0 : delay,
+      ease: EASE_LUX,
+    },
+  });
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -93,26 +103,30 @@ export function FoodModal({ item, onClose, priceLabel, modalNote }: FoodModalPro
         </div>
 
         <div className="food-modal__content">
-          <p className="eyebrow food-modal__category">{item.category}</p>
-          <h2 id={titleId} className="display-title food-modal__title">
+          <motion.p className="eyebrow food-modal__category" {...reveal(0.08)}>
+            {item.category}
+          </motion.p>
+          <motion.h2 id={titleId} className="display-title food-modal__title" {...reveal(0.14)}>
             {item.name}
-          </h2>
-          <div className="food-modal__ornament" aria-hidden="true">
+          </motion.h2>
+          <motion.div className="food-modal__ornament" aria-hidden="true" {...reveal(0.2)}>
             <span />
             <i />
             <span />
-          </div>
-          <p className="food-modal__description">{item.description}</p>
+          </motion.div>
+          <motion.p className="food-modal__description" {...reveal(0.26)}>
+            {item.description}
+          </motion.p>
 
-          <div className="food-modal__price-block">
+          <motion.div className="food-modal__price-block" {...reveal(0.32)}>
             <span>{priceLabel}</span>
-            <strong>{formatPrice(item.price)}</strong>
-          </div>
+            <strong>{formatPrice(item.price, priceFallback)}</strong>
+          </motion.div>
 
-          <p className="food-modal__note">
+          <motion.p className="food-modal__note" {...reveal(0.38)}>
             <Sparkles size={13} strokeWidth={1.4} aria-hidden="true" />
             {modalNote}
-          </p>
+          </motion.p>
         </div>
       </motion.div>
     </motion.div>,

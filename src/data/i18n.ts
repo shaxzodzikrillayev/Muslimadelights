@@ -3,6 +3,15 @@ import type { Category } from './menu';
 export const LANGUAGES = ['RU', 'UZ', 'EN'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
+function pluralizeRu(count: number, one: string, few: string, many: string) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
+  return many;
+}
+
 export interface UIStrings {
   heroEyebrow: string;
   heroTitle: string;
@@ -67,18 +76,22 @@ export const UI_COPY: Record<Language, UIStrings> = {
     footerEmail: 'shaxzodzikrillayev19@gmail.com',
     footerPhone: '+998 90 806 28 82',
     footerRights: 'Все права защищены',
-    countLabel: (count) => `${count} товаров`,
+    countLabel: (count) =>
+      `${count} ${pluralizeRu(count, 'товар', 'товара', 'товаров')}`,
     emptyTitle: 'Ничего не найдено',
     emptyText: 'Попробуйте другой запрос или выберите другую категорию.',
     categories: {
       All: 'Все',
       Pastries: 'Выпечка',
+      Desserts: 'Десерты',
       National: 'Сомса и национальная выпечка',
+      FastFood: 'Фаст-фуд',
       Fruits: 'Фрукты',
       Groceries: 'Продукты',
       Noodles: 'Лапша',
       Dishes: 'Блюда',
       Sides: 'Гарниры',
+      Drinks: 'Напитки',
     },
   },
 
@@ -118,12 +131,15 @@ export const UI_COPY: Record<Language, UIStrings> = {
     categories: {
       All: 'Hammasi',
       Pastries: 'Pishiriqlar',
+      Desserts: 'Shirinliklar',
       National: 'Somsa va milliy pishiriqlar',
+      FastFood: 'Fast food',
       Fruits: 'Mevalar',
       Groceries: 'Mahsulotlar',
       Noodles: 'Lapsha',
       Dishes: 'Taomlar',
       Sides: 'Qo‘shimchalar',
+      Drinks: 'Ichimliklar',
     },
   },
 
@@ -163,12 +179,15 @@ export const UI_COPY: Record<Language, UIStrings> = {
     categories: {
       All: 'All',
       Pastries: 'Pastries',
+      Desserts: 'Desserts',
       National: 'Samsa & local bakes',
+      FastFood: 'Fast food',
       Fruits: 'Fruits',
       Groceries: 'Groceries',
       Noodles: 'Noodles',
       Dishes: 'Dishes',
       Sides: 'Sides',
+      Drinks: 'Drinks',
     },
   },
 };

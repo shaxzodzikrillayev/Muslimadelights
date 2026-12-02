@@ -22,6 +22,11 @@
     min-width: 0;
 
     animation: welcome-enter 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-play-state: paused;
+  }
+
+  &--active &__main {
+    animation-play-state: running;
   }
 }
 

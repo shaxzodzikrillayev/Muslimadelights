@@ -44,6 +44,10 @@
     );
 
     filter: blur(5px);
+
+    animation: hero-glow-pulse 16s ease-in-out infinite alternate;
+
+    will-change: transform, opacity;
   }
 
   &__sparks {
@@ -145,6 +149,12 @@
     letter-spacing: -0.045em;
 
     text-wrap: balance;
+
+    em {
+      background-size: 220% 100%;
+
+      animation: hero-title-shine 10s ease-in-out infinite;
+    }
   }
 
   &__subtitle {
@@ -311,6 +321,8 @@
     min-height: clamp(28rem, 52vw, 40rem);
 
     width: 100%;
+
+    will-change: transform;
   }
 
   &__frame {
@@ -424,15 +436,44 @@
   }
 }
 
+// Ambient glow
+@keyframes hero-glow-pulse {
+  from {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(-2.5rem, 1.5rem, 0) scale(1.06);
+  }
+}
+
+// Gold title sheen
+@keyframes hero-title-shine {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 // Floating images
 @keyframes hero-float {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) rotate(-0.45deg);
   }
 
-  50% {
-    transform: translateY(-10px);
+  35% {
+    transform: translate3d(0, -10px, 0) rotate(0.55deg);
+  }
+
+  70% {
+    transform: translate3d(0, -3px, 0) rotate(0.1deg);
   }
 }
 
@@ -549,7 +590,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__float,
   .hero__spark,
-  .hero__content {
+  .hero__content,
+  .hero__glow,
+  .hero__title em {
     animation: none;
   }
 

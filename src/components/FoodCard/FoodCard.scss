@@ -44,6 +44,11 @@
       filter: saturate(1.08) contrast(1.03);
     }
 
+    .food-card__shine {
+      opacity: 1;
+      transform: translateX(130%) rotate(7deg);
+    }
+
     .food-card__view {
       opacity: 1;
       transform: translate(0, 0);
@@ -154,6 +159,30 @@
     transition:
       transform 0.8s var(--ease-lux),
       filter 0.5s var(--ease-lux);
+  }
+
+  &__shine {
+    position: absolute;
+    inset: -30% -15%;
+    z-index: 2;
+
+    background: linear-gradient(
+      105deg,
+      transparent 34%,
+      rgba(255, 255, 255, 0.48) 46%,
+      rgba(var(--color-gold-rgb), 0.22) 52%,
+      transparent 66%
+    );
+
+    opacity: 0;
+
+    transform: translateX(-130%) rotate(7deg);
+
+    pointer-events: none;
+
+    transition:
+      transform 1.05s var(--ease-lux),
+      opacity 0.45s var(--ease-lux);
   }
 
   &__badge {
@@ -379,6 +408,10 @@
   .food-card__details,
   .food-card__category::before {
     transition: none;
+  }
+
+  .food-card__shine {
+    display: none;
   }
 
   .food-card:hover,

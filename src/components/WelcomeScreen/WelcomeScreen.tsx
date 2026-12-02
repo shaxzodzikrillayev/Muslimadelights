@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { UI_COPY, type Language } from '../../data/i18n';
+import { AmbientBackground } from '../AmbientBackground/AmbientBackground';
 import { Hero } from '../Hero/Hero';
 import { MenuSection } from '../MenuSection/MenuSection';
 import { QrMenu } from '../QrMenu/QrMenu';
+import { ScrollProgress } from '../ScrollProgress/ScrollProgress';
 import { SiteFooter } from '../SiteFooter/SiteFooter';
 import { SiteHeader } from '../SiteHeader/SiteHeader';
 import './WelcomeScreen.scss';
@@ -26,8 +28,10 @@ export function WelcomeScreen({ active }: WelcomeScreenProps) {
   }, [language]);
 
   return (
-    <div className="welcome">
+    <div className={`welcome${active ? ' welcome--active' : ''}`}>
+      <AmbientBackground />
       <div className="texture-overlay" aria-hidden="true" />
+      <ScrollProgress />
 
       <SiteHeader
         active={active}
@@ -46,7 +50,7 @@ export function WelcomeScreen({ active }: WelcomeScreenProps) {
 
       <main className="welcome__main">
         <Hero copy={copy} active={active} />
-        <MenuSection copy={copy} query={query} />
+        <MenuSection copy={copy} query={query} active={active} />
       </main>
 
       <SiteFooter copy={copy} />

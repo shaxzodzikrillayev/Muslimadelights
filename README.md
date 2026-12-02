@@ -14,7 +14,7 @@ A premium, responsive catalog and QR menu for Home Bakery. Built with Vite, Reac
 - Cinematic, asset-aware intro with three-dish showcase and a guaranteed handoff to the menu.
 - Sticky blur header with RU/UZ/EN switcher, animated search and QR menu button.
 - Parallax hero with floating bakery imagery, warm brown accents and smooth Explore Menu scrolling.
-- Full 25-product catalog (15 signature items plus 10 instant noodles) with a unique local photo for every product, sum prices, badges and detail modals.
+- Full 67-product catalog with a unique local photo for every product, sum prices, badges and detail modals.
 - Animated category filtering, global search, empty state, staggered cards and scroll reveals.
 - Working QR code that opens the current menu URL on a phone.
 - Premium footer with logo, tagline, social/contact placeholders and opening hours.

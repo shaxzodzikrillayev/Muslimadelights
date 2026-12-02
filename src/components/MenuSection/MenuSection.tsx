@@ -14,14 +14,16 @@ const EASE_LUX: [number, number, number, number] = [0.22, 1, 0.36, 1];
 interface MenuSectionProps {
   copy: UIStrings;
   query: string;
+  active: boolean;
 }
 
-export function MenuSection({ copy, query }: MenuSectionProps) {
+export function MenuSection({ copy, query, active }: MenuSectionProps) {
   const [category, setCategory] = useState<Category>('All');
   const [selectedItem, setSelectedItem] = useState<FoodItem | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const gridFrameRef = useRef<HTMLDivElement>(null);
-  const gridRevealed = useInView(gridFrameRef, { once: true, amount: 0.05 });
+  const gridInView = useInView(gridFrameRef, { once: true, amount: 0.05 });
+  const gridRevealed = active && gridInView;
 
   const closeModal = useCallback(() => setSelectedItem(null), []);
 
@@ -60,7 +62,15 @@ export function MenuSection({ copy, query }: MenuSectionProps) {
             </h2>
             <p className="menu-section__description">{copy.menuDescription}</p>
           </div>
-          <span className="menu-section__count">{copy.countLabel(filteredItems.length)}</span>
+          <motion.span
+            key={filteredItems.length}
+            className="menu-section__count"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -6, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: EASE_LUX }}
+          >
+            {copy.countLabel(filteredItems.length)}
+          </motion.span>
         </motion.div>
 
         <motion.div {...reveal}>
@@ -76,22 +86,26 @@ export function MenuSection({ copy, query }: MenuSectionProps) {
           <AnimatePresence mode="wait" initial={false}>
             {filteredItems.length > 0 ? (
               <motion.div
-                key={`grid-${category}`}
+                key="grid"
                 className="menu-section__grid"
+                layout
                 initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -10 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: EASE_LUX }}
               >
-                {filteredItems.map((item, index) => (
-                  <FoodCard
-                    key={item.id}
-                    item={item}
-                    index={index}
-                    revealed={gridRevealed}
-                    onSelect={setSelectedItem}
-                  />
-                ))}
+                <AnimatePresence mode="popLayout">
+                  {filteredItems.map((item, index) => (
+                    <FoodCard
+                      key={item.id}
+                      item={item}
+                      index={index}
+                      revealed={gridRevealed}
+                      priceFallback={copy.priceTba}
+                      onSelect={setSelectedItem}
+                    />
+                  ))}
+                </AnimatePresence>
               </motion.div>
             ) : (
               <motion.div
@@ -124,6 +138,7 @@ export function MenuSection({ copy, query }: MenuSectionProps) {
             item={selectedItem}
             onClose={closeModal}
             priceLabel={copy.priceLabel}
+            priceFallback={copy.priceTba}
             modalNote={copy.modalNote}
           />
         )}

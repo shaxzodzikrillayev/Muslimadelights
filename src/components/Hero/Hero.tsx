@@ -1,5 +1,5 @@
-import type { MouseEvent } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import type { MouseEvent, PointerEvent as ReactPointerEvent } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, Sparkles } from 'lucide-react';
 import { DESSERT_IMAGES } from '../../data/brand';
 import type { UIStrings } from '../../data/i18n';
@@ -20,6 +20,25 @@ export function Hero({ copy, active }: HeroProps) {
   const floatTopY = useTransform(scrollY, [0, 700], [0, prefersReducedMotion ? 0 : -58]);
   const floatBottomY = useTransform(scrollY, [0, 700], [0, prefersReducedMotion ? 0 : 44]);
 
+  const pointerX = useSpring(0, { stiffness: 130, damping: 20, mass: 0.55 });
+  const pointerY = useSpring(0, { stiffness: 130, damping: 20, mass: 0.55 });
+
+  const handleGalleryPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || event.pointerType === 'touch') return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    pointerX.set(x * 14);
+    pointerY.set(y * 10);
+  };
+
+  const resetGalleryPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   const reveal = (delay: number) => ({
     initial: { opacity: 0, y: prefersReducedMotion ? 0 : 26 },
     animate: active
@@ -31,6 +50,18 @@ export function Hero({ copy, active }: HeroProps) {
       ease: EASE_LUX,
     },
   });
+
+  const galleryReveal = {
+    initial: { opacity: 0, scale: prefersReducedMotion ? 1 : 0.97 },
+    animate: active
+      ? { opacity: 1, scale: 1 }
+      : { opacity: 0, scale: prefersReducedMotion ? 1 : 0.97 },
+    transition: {
+      duration: prefersReducedMotion ? 0 : 0.95,
+      delay: prefersReducedMotion ? 0 : 0.16,
+      ease: EASE_LUX,
+    },
+  };
 
   const handleExplore = (event: MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('menu');
@@ -105,7 +136,15 @@ export function Hero({ copy, active }: HeroProps) {
           </motion.p>
         </div>
 
-        <motion.div className="hero__gallery" aria-label="Dessert imagery" {...reveal(0.16)}>
+        <motion.div
+          className="hero__gallery"
+          aria-label="Dessert imagery"
+          style={{ x: pointerX, y: pointerY }}
+          onPointerMove={handleGalleryPointer}
+          onPointerLeave={resetGalleryPointer}
+          onPointerCancel={resetGalleryPointer}
+          {...galleryReveal}
+        >
           <motion.figure className="hero__frame hero__frame--main" style={{ y: mainY }}>
             <div className="hero__float hero__float--main">
               <img src={DESSERT_IMAGES[1].src} alt={DESSERT_IMAGES[1].alt} />

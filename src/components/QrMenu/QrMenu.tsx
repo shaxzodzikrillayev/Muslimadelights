@@ -29,6 +29,15 @@ export function QrMenu({ copy, onClose }: QrMenuProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const { url, src: qrSrc } = getQr();
+  const reveal = (delay: number) => ({
+    initial: { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: prefersReducedMotion ? 0 : 0.55,
+      delay: prefersReducedMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  });
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -75,13 +84,24 @@ export function QrMenu({ copy, onClose }: QrMenuProps) {
         <button ref={closeRef} type="button" className="qr-menu__close" onClick={onClose} aria-label="Close QR menu">
           <X size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
-        <span className="qr-menu__icon" aria-hidden="true"><QrCode size={18} strokeWidth={1.4} /></span>
-        <h2 id="qr-menu-title" className="display-title qr-menu__title">{copy.qrTitle}</h2>
-        <div className="qr-menu__code">
+        <motion.span className="qr-menu__icon" aria-hidden="true" {...reveal(0.06)}>
+          <QrCode size={18} strokeWidth={1.4} />
+        </motion.span>
+        <motion.h2 id="qr-menu-title" className="display-title qr-menu__title" {...reveal(0.12)}>
+          {copy.qrTitle}
+        </motion.h2>
+        <motion.div
+          className="qr-menu__code"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.55, delay: prefersReducedMotion ? 0 : 0.2 }}
+        >
           <img src={qrSrc} alt={copy.qrTitle} width={224} height={224} />
-        </div>
-        <p className="qr-menu__hint">{copy.qrHint}</p>
-        <span className="qr-menu__url">{url}</span>
+        </motion.div>
+        <motion.p className="qr-menu__hint" {...reveal(0.28)}>
+          {copy.qrHint}
+        </motion.p>
+        <motion.span className="qr-menu__url" {...reveal(0.34)}>{url}</motion.span>
       </motion.div>
     </motion.div>,
     document.body,

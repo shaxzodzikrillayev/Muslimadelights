@@ -16,8 +16,6 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 
-  animation: food-modal-overlay-in 0.35s ease both;
-
   &::before {
     position: absolute;
     inset: 0;
@@ -58,8 +56,6 @@
       0 50px 120px rgba(46, 30, 21, 0.32),
       0 0 0 5px rgba(var(--color-gold-rgb), 0.04),
       inset 0 1px 0 rgba(255, 255, 255, 0.6);
-
-    animation: food-modal-dialog-in 0.5s var(--ease-lux) both;
   }
 
   &__media {
@@ -358,30 +354,6 @@
     &:active {
       transform: rotate(90deg) scale(0.92);
     }
-  }
-}
-
-// Overlay animation
-@keyframes food-modal-overlay-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-// Dialog animation
-@keyframes food-modal-dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 

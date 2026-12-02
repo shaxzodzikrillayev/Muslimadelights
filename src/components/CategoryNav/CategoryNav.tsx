@@ -1,8 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { CATEGORIES, type Category } from '../../data/menu';
 import './CategoryNav.scss';
-
-const EASE_SOFT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface CategoryNavProps {
   active: Category;
@@ -12,9 +11,23 @@ interface CategoryNavProps {
 
 export function CategoryNav({ active, labels, onChange }: CategoryNavProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const navRef = useRef<HTMLElement>(null);
+
+  // Keep the selected tab comfortably inside the horizontal rail on small screens.
+  useEffect(() => {
+    const nav = navRef.current;
+    const activeItem = nav?.querySelector<HTMLElement>('[data-active="true"]');
+    if (!nav || !activeItem) return;
+
+    const left = activeItem.offsetLeft - (nav.clientWidth - activeItem.clientWidth) / 2;
+    nav.scrollTo({
+      left: Math.max(0, left),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, [active, prefersReducedMotion]);
 
   return (
-    <nav className="category-nav" aria-label="Menu categories">
+    <nav className="category-nav" aria-label="Menu categories" ref={navRef}>
       <div className="category-nav__track">
         {CATEGORIES.map((category) => {
           const isActive = category === active;
@@ -25,6 +38,7 @@ export function CategoryNav({ active, labels, onChange }: CategoryNavProps) {
               type="button"
               role="tab"
               aria-selected={isActive}
+              data-active={isActive}
               className={`category-nav__item${isActive ? ' category-nav__item--active' : ''}`}
               onClick={() => onChange(category)}
             >
@@ -32,7 +46,11 @@ export function CategoryNav({ active, labels, onChange }: CategoryNavProps) {
                 <motion.span
                   className="category-nav__active"
                   layoutId="hb-category-active"
-                  transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: EASE_SOFT }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 380, damping: 32, mass: 0.7 }
+                  }
                 />
               )}
               <span>{labels[category]}</span>

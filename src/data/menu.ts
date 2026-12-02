@@ -1,12 +1,15 @@
 export const CATEGORIES = [
   'All',
   'Pastries',
+  'Desserts',
   'National',
-  'Fruits',
-  'Groceries',
-  'Noodles',
+  'FastFood',
   'Dishes',
   'Sides',
+  'Fruits',
+  'Groceries',
+  'Drinks',
+  'Noodles',
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];

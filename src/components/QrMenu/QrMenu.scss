@@ -20,8 +20,6 @@
   backdrop-filter: blur(18px) saturate(0.8);
   -webkit-backdrop-filter: blur(18px) saturate(0.8);
 
-  animation: qr-overlay-in 0.35s ease both;
-
   // ----------------------------------------------
   // DIALOG
   // ----------------------------------------------
@@ -59,8 +57,6 @@
       0 0 0 1px rgba(255, 250, 243, 0.08);
 
     text-align: center;
-
-    animation: qr-dialog-in 0.65s var(--ease-lux) both;
 
     &::before {
       position: absolute;
@@ -158,6 +154,35 @@
 
       border-radius: var(--radius-sm);
     }
+
+    &::after {
+      position: absolute;
+      top: 1.2rem;
+      right: 1rem;
+      left: 1rem;
+      z-index: 2;
+
+      height: 2px;
+
+      content: '';
+
+      border-radius: 999px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(var(--color-gold-rgb), 0.85),
+        transparent
+      );
+
+      box-shadow: 0 0 14px rgba(var(--color-gold-rgb), 0.55);
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      animation: qr-scan 3.8s ease-in-out infinite;
+    }
   }
 
   // ----------------------------------------------
@@ -240,25 +265,21 @@
 // ANIMATIONS
 // ==================================================
 
-@keyframes qr-overlay-in {
-  from {
+@keyframes qr-scan {
+  0%,
+  100% {
+    top: 1.2rem;
     opacity: 0;
   }
 
-  to {
+  12%,
+  88% {
     opacity: 1;
   }
-}
 
-@keyframes qr-dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  50% {
+    top: calc(100% - 1.2rem);
+    opacity: 0.85;
   }
 }
 
@@ -304,5 +325,9 @@
   .qr-menu__close {
     animation: none !important;
     transition: none !important;
+  }
+
+  .qr-menu__code::after {
+    display: none;
   }
 }

@@ -269,6 +269,13 @@
       transform: scale(0.94);
     }
   }
+
+  &__search-icon {
+    display: grid;
+    place-items: center;
+
+    line-height: 0;
+  }
 }
 
 // ==================================================
