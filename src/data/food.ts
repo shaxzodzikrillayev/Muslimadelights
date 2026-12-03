@@ -145,7 +145,7 @@ export const FOOD_ITEMS: readonly FoodItem[] = [
     description: 'Гамбургер с котлетой и свежими овощами в мягкой булочке.',
     price: 25000,
     category: 'FastFood',
-    image: image('gamburger'),
+    image: image(''),
     imageAlt: 'Гамбургер',
   },
   {
@@ -154,7 +154,7 @@ export const FOOD_ITEMS: readonly FoodItem[] = [
     description: 'Сытный гамбургер с двумя котлетами и свежими овощами.',
     price: 35000,
     category: 'FastFood',
-    image: image('gamburgerdub'),
+    image: image(''),
     imageAlt: 'Двойной гамбургер',
   },
   {
@@ -163,7 +163,7 @@ export const FOOD_ITEMS: readonly FoodItem[] = [
     description: 'Булочка с котлетой, сыром и классическими добавками.',
     price: 30000,
     category: 'FastFood',
-    image: image('chiizburger'),
+    image: image(''),
     imageAlt: 'Чизбургер',
   },
   {
@@ -172,7 +172,7 @@ export const FOOD_ITEMS: readonly FoodItem[] = [
     description: 'Сосиска в мягкой булочке — классический вариант быстрого перекуса. Оригинальная канадская сосиска.',
     price: 20000,
     category: 'FastFood',
-    image: image('xotdog'),
+    image: image(''),
     imageAlt: 'Хот-дог',
   },
   {
@@ -181,7 +181,7 @@ export const FOOD_ITEMS: readonly FoodItem[] = [
     description: 'Хот-дог с сосиской, соусом и хрустящими чипсами. Оригинальная канадская сосиска.',
     price: 18000,
     category: 'FastFood',
-    image: image('xotdogschips'),
+    image: image(''),
     imageAlt: 'Хот-дог с чипсами',
   },
   {
@@ -190,7 +190,7 @@ export const FOOD_ITEMS: readonly FoodItem[] = [
     description: 'Королевский хот-дог с сосиской, соусом и чипсами. Оригинальная канадская сосиска.',
     price: 23000,
     category: 'FastFood',
-    image: image('xotdogschipsamikorolevskiy'),
+    image: image('y'),
     imageAlt: 'Хот-дог с чипсами «Королевский»',
   },
   {
@@ -199,7 +199,7 @@ export const FOOD_ITEMS: readonly FoodItem[] = [
     description: 'Большой хот-дог с сосиской и добавками. Оригинальная канадская сосиска.',
     price: 25000,
     category: 'FastFood',
-    image: image('zotdogkorolevskiy'),
+    image: image(''),
     imageAlt: 'Хот-дог «Королевский»',
   },
   {
